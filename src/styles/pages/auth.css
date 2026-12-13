@@ -1677,7 +1677,7 @@
   gap: 10px;
   /* در دارک‌مود --indigo روشن است و متن سفید روی گرادیانش خوانا نمی‌ماند؛
      گرادیان تیره‌ی برند (مثل پنل کناری AuthAside) همیشه کنتراست کافی دارد. */
-  background: linear-gradient(150deg, #4a3fbe 0%, #2d2680 100%);
+  background: linear-gradient(150deg, #0f766e 0%, #115e59 100%);
 }
 
 .registration-head-sub {
@@ -1896,7 +1896,7 @@
   border: 0;
   padding: 40px 36px;
   color: #fff;
-  background: linear-gradient(160deg, #4a3fbe 0%, #2d2680 100%);
+  background: linear-gradient(160deg, #0f766e 0%, #115e59 100%);
 }
 .auth-split-aside::before {
   /* شبکه‌ی نقطه‌ای */

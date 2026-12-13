@@ -570,7 +570,7 @@ section[id] {
   width: 34px;
   height: 34px;
   border-radius: 10px;
-  background: linear-gradient(135deg, #6366f1 0%, #4338ca 100%);
+  background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%);
   color: #fff;
   display: flex;
   align-items: center;
@@ -739,11 +739,11 @@ section[id] {
   font-size: 22px;
   margin-bottom: 16px;
 }
-.card-indigo .bento-icon { background: rgba(99, 102, 241, 0.12); color: #6366f1; }
+.card-indigo .bento-icon { background: rgba(20, 184, 166, 0.14); color: var(--indigo); }
 .card-amber .bento-icon { background: rgba(245, 158, 11, 0.12); color: #f59e0b; }
 .card-teal .bento-icon { background: rgba(20, 184, 166, 0.12); color: #14b8a6; }
 .card-pink .bento-icon { background: rgba(236, 72, 153, 0.12); color: #ec4899; }
-.card-purple .bento-icon { background: rgba(168, 85, 247, 0.12); color: #a855f7; }
+.card-purple .bento-icon { background: rgba(245, 158, 11, 0.14); color: var(--amber); }
 
 .bento-card h3 {
   font-size: 18px;
@@ -1017,7 +1017,7 @@ section[id] {
   font-size: 20px;
   margin-bottom: 14px;
 }
-.landing-ico-indigo { background: rgba(99, 102, 241, 0.12); color: #6366f1; }
+.landing-ico-indigo { background: rgba(20, 184, 166, 0.14); color: var(--indigo); }
 .landing-ico-amber { background: rgba(245, 158, 11, 0.12); color: #f59e0b; }
 .landing-ico-teal { background: rgba(20, 184, 166, 0.12); color: #14b8a6; }
 .landing-ico-pink { background: rgba(236, 72, 153, 0.12); color: #ec4899; }

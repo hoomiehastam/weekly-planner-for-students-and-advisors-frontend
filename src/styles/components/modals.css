@@ -645,7 +645,7 @@
 }
 
 .admin-tab-bar .btn-tab.active {
-  color: var(--primary, #6366f1);
+  color: var(--primary, #0d9488);
   background: var(--sheet, #ffffff);
   border-color: var(--hairline-soft);
   font-weight: 700;

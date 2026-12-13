@@ -295,7 +295,7 @@ h3 .tag-pill {
   display: grid;
   place-items: center;
   overflow: hidden;
-  background: linear-gradient(135deg, #6366f1 0%, #4338ca 100%);
+  background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%);
   color: #ffffff;
   font-weight: 800;
   font-size: 14.5px;
@@ -503,7 +503,7 @@ h3 .tag-pill {
   border-radius: 18px;
   display: grid;
   place-items: center;
-  background: linear-gradient(135deg, #6366f1 0%, #06b6d4 100%);
+  background: linear-gradient(135deg, #0d9488 0%, #06b6d4 100%);
   color: #ffffff;
   font-weight: 900;
   font-size: 1.35rem;
@@ -665,7 +665,7 @@ h3 .tag-pill {
   display: grid;
   place-items: center;
   overflow: hidden;
-  background: linear-gradient(135deg, var(--indigo), #818cf8);
+  background: linear-gradient(135deg, #0d9488, #14b8a6);
   color: #ffffff;
   border: none;
   font-weight: 800;

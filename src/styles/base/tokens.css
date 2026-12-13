@@ -9,10 +9,10 @@
   --ink-soft: #64748b;
   --ink-muted: #94a3b8;
 
-  /* رنگ‌های اصلی — ایندیگوی سلطنتی، کهربایی تابناک، سبز زمردی، قرمز یاقوتی */
-  --indigo: #4f46e5;
-  --indigo-deep: #312e81;
-  --indigo-soft: #eef2ff;
+  /* رنگ‌های اصلی — سبزآبی (Teal) آرام، کهربایی، سبز زمردی، قرمز یاقوتی */
+  --indigo: #0d9488;
+  --indigo-deep: #115e59;
+  --indigo-soft: #f0fdfa;
   --amber: #f59e0b;
   --amber-soft: #fef3c7;
   --sage: #10b981;
@@ -80,9 +80,9 @@ h4 {
   --ink: #f3f4f6;
   --ink-soft: #9ca3af;
   --ink-muted: #6b7280;
-  --indigo: #6366f1;
-  --indigo-deep: #818cf8;
-  --indigo-soft: rgba(99, 102, 241, 0.15);
+  --indigo: #2dd4bf;
+  --indigo-deep: #e4e4e7;
+  --indigo-soft: rgba(45, 212, 191, 0.13);
   --amber: #f59e0b;
   --amber-soft: rgba(245, 158, 11, 0.15);
   --sage: #10b981;
@@ -470,7 +470,7 @@ h4 {
   --ink: #1a1640;
   --ink-soft: #5b6079;
   --ink-muted: #6b6f85;
-  --indigo: #4a3fbe;
+  --indigo: #0d9488;
   --indigo-deep: #2d2680;
   --indigo-soft: #ece9fd;
   --amber: #d9560b;
@@ -513,9 +513,9 @@ h4 {
   --ink: #f4f4f5;
   --ink-soft: #a1a1aa;
   --ink-muted: #71717a;
-  --indigo: #818cf8;
+  --indigo: #2dd4bf;
   --indigo-deep: #e4e4e7;
-  --indigo-soft: rgba(129, 140, 248, 0.14);
+  --indigo-soft: rgba(45, 212, 191, 0.13);
   --amber: #fbbf24;
   --amber-soft: rgba(251, 191, 36, 0.13);
   --sage: #34d399;

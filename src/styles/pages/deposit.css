@@ -534,7 +534,7 @@
   place-items: center;
   font-size: 32px;
   border-radius: 20px;
-  background: linear-gradient(135deg, var(--indigo), #818cf8);
+  background: linear-gradient(135deg, #0d9488, #14b8a6);
   color: #ffffff;
   border: none;
   box-shadow: 0 8px 24px rgba(79, 70, 229, 0.3);
