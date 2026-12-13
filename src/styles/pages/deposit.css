@@ -544,11 +544,8 @@
   line-height: 1;
   margin: 12px 0 8px;
   font-weight: 900;
-  letter-spacing: -0.04em;
-  background: linear-gradient(135deg, var(--indigo), #ec4899);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+  letter-spacing: 0;
+  color: var(--indigo);
 }
 .not-found-card h2,
 .error-boundary-card h2 {
@@ -891,7 +888,9 @@
   font-size: 12.5px;
   cursor: pointer;
   backdrop-filter: blur(10px);
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  transition:
+    transform 150ms var(--ease-out),
+    background-color 150ms var(--ease-out);
 }
 .bank-card-copy:hover {
   background: rgba(255, 255, 255, 0.28);

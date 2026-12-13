@@ -5,6 +5,32 @@ import TimeInput from '../TimeInput';
 import { TimeBadge } from '../PlanBits';
 import { topicLabel } from '../../utils/planItem';
 
+export function DragOverlayCard({ item, tags }) {
+  const tagNames = item.tags.map((id) => tags.find((t) => t.id === id)?.name).filter(Boolean);
+  return (
+    <div className="builder-item is-collapsed is-drag-overlay">
+      <span className="drag-handle" aria-hidden="true">
+        ⠿
+      </span>
+      <div className="item-summary">
+        <span className="task-content">
+          <strong>{item.subject?.trim() || 'بازه‌ی درسی'}</strong>
+          {topicLabel(item) && <span className="task-topic">{topicLabel(item)}</span>}
+          {item.description && <span className="task-desc">{item.description}</span>}
+          {(item.startTime || item.endTime || tagNames.length > 0) && (
+            <span className="task-meta">
+              <TimeBadge startTime={item.startTime} endTime={item.endTime} />
+              {tagNames.map((n) => (
+                <span className="tag-pill" key={n}>{n}</span>
+              ))}
+            </span>
+          )}
+        </span>
+      </div>
+    </div>
+  );
+}
+
 export default function SortableItem({
   item,
   dayOfWeek: _dayOfWeek,
@@ -22,10 +48,8 @@ export default function SortableItem({
   const [hint, setHint] = useState('');
 
   const style = {
-    transform: CSS.Transform.toString(transform),
+    transform: CSS.Translate.toString(transform),
     transition,
-    opacity: isDragging ? 0.6 : 1,
-    zIndex: isDragging ? 100 : 1,
   };
 
   function updateField(patch) {
@@ -56,7 +80,11 @@ export default function SortableItem({
   if (collapsed) {
     const tagNames = item.tags.map((id) => tags.find((t) => t.id === id)?.name).filter(Boolean);
     return (
-      <div className="builder-item is-collapsed" ref={setNodeRef} style={style}>
+      <div
+        className={`builder-item is-collapsed ${isDragging ? 'is-dragging' : ''}`}
+        ref={setNodeRef}
+        style={style}
+      >
         <button
           type="button"
           className="drag-handle"
@@ -99,7 +127,12 @@ export default function SortableItem({
 
   // حالت باز: فرم کامل ویرایش بازه
   return (
-    <div className="builder-item" ref={setNodeRef} style={style} data-tour="pb-item">
+    <div
+      className={`builder-item ${isDragging ? 'is-dragging' : ''}`}
+      ref={setNodeRef}
+      style={style}
+      data-tour="pb-item"
+    >
       <div className="item-head">
         <button
           type="button"

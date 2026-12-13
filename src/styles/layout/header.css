@@ -126,7 +126,7 @@
   justify-content: center;
   z-index: 1000;
   padding: 20px;
-  animation: fade-in 0.2s ease;
+  animation: fade-in 180ms var(--ease-out);
 }
 
 @keyframes fade-in {
@@ -146,16 +146,16 @@
   max-width: 480px;
   max-height: 90vh;
   overflow-y: auto;
-  animation: slide-up 0.25s ease;
+  animation: slide-up 240ms var(--ease-out);
 }
 
 @keyframes slide-up {
   from {
-    transform: translateY(20px);
+    transform: translateY(12px) scale(0.98);
     opacity: 0;
   }
   to {
-    transform: translateY(0);
+    transform: translateY(0) scale(1);
     opacity: 1;
   }
 }
@@ -166,12 +166,12 @@
   align-items: center;
   padding: 18px 22px;
   border-bottom: 1px solid var(--hairline);
-  background: linear-gradient(135deg, var(--indigo), var(--indigo-deep));
+  background: var(--sheet-elevated, var(--sheet));
   border-radius: var(--radius-lg) var(--radius-lg) 0 0;
 }
 
 .profile-modal-head h3 {
-  color: #fff;
+  color: var(--ink);
   font-size: 16px;
   margin: 0;
   display: flex;
@@ -180,12 +180,12 @@
 }
 
 .profile-modal-head .btn-icon-only {
-  color: rgba(255, 255, 255, 0.8);
+  color: var(--ink-soft);
 }
 
 .profile-modal-head .btn-icon-only:hover {
-  background: rgba(255, 255, 255, 0.15);
-  color: #fff;
+  background: var(--paper);
+  color: var(--ink);
 }
 
 .profile-avatar-big {
@@ -530,4 +530,99 @@
 }
 .install-btn {
   white-space: nowrap;
+}
+
+/* ============================================================
+   نوار ناوبری افقی دسکتاپ (در موبایل مخفی می‌شود)
+   ============================================================ */
+.desktop-panel-nav {
+  border-top: 1px solid var(--hairline-soft);
+  background: color-mix(in srgb, var(--sheet) 94%, var(--paper));
+}
+
+.desktop-panel-nav-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 6px 20px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.desktop-panel-nav-inner::-webkit-scrollbar {
+  display: none;
+}
+
+.desktop-nav-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 13px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink-soft);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: none;
+  touch-action: manipulation;
+  transition:
+    background-color 150ms var(--ease-out),
+    color 150ms var(--ease-out),
+    border-color 150ms var(--ease-out),
+    transform 120ms var(--ease-out);
+}
+
+.desktop-nav-tab:hover:not(:disabled) {
+  background: var(--paper);
+  color: var(--ink);
+  transform: none;
+  box-shadow: none;
+}
+
+.desktop-nav-tab:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.desktop-nav-tab.is-active {
+  background: var(--indigo-soft);
+  color: var(--indigo);
+  border-color: color-mix(in srgb, var(--indigo) 25%, transparent);
+}
+
+[data-theme='dark'] .desktop-nav-tab.is-active {
+  color: var(--indigo-deep);
+}
+
+.desktop-nav-tab:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.desktop-nav-ico {
+  font-size: 15px;
+  line-height: 1;
+  display: inline-flex;
+}
+
+.desktop-nav-badge {
+  background: var(--brick);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 1px 6px;
+  border-radius: 999px;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 900px) {
+  .desktop-panel-nav {
+    display: none;
+  }
 }

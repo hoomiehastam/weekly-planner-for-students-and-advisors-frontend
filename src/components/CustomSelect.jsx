@@ -11,6 +11,8 @@ export default function CustomSelect({
   placeholder = 'انتخاب کنید',
   className = '',
   id,
+  disabled = false,
+  ariaLabel,
 }) {
   const [open, setOpen] = useState(false);
   const containerRef = useRef(null);
@@ -51,9 +53,11 @@ export default function CustomSelect({
       <button
         type="button"
         className="custom-select-trigger"
-        onClick={() => setOpen(!open)}
+        onClick={() => !disabled && setOpen(!open)}
         aria-haspopup="listbox"
         aria-expanded={open}
+        aria-label={ariaLabel}
+        disabled={disabled}
       >
         <span className={`custom-select-label ${!selectedOption && !value ? 'is-placeholder' : ''}`}>
           {displayLabel}

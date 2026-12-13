@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import Ico from '../Ico';
+import CustomSelect from '../CustomSelect';
 import { toFaDigits } from '../../utils/jalali';
 
 const ALL_FIELDS = [
@@ -10,6 +11,7 @@ const ALL_FIELDS = [
 
 export default function AdminStudentsSection({
   students,
+  advisors = [],
   userSubLabel,
   setEditingUserSub,
   setEditingPrice,
@@ -17,6 +19,7 @@ export default function AdminStudentsSection({
   handleDeactivateStudent,
   handleReactivateStudent,
   handleDeleteStudent,
+  handleAssignStudentAdvisor,
 }) {
   const [expandedId, setExpandedId] = useState(null);
   const [search, setSearch] = useState('');
@@ -193,15 +196,30 @@ export default function AdminStudentsSection({
                     <Ico e="💰" /> مبلغ ماهانه
                   </button>
                 </div>
-                <div className="overview-bio-row">
+                <div className="overview-bio-row" style={{ flexWrap: 'wrap', gap: 8 }}>
                   <span className="muted-text"><Ico e="👥" /> مشاور:</span>
-                  <span>
-                    {student.advisor
-                      ? `${student.advisor.fullName} (فعال)`
-                      : student.pendingAdvisor
-                        ? `${student.pendingAdvisor.fullName} (در انتظار تأیید)`
-                        : 'بدون مشاور'}
-                  </span>
+                  <CustomSelect
+                    ariaLabel={`اختصاص مشاور به ${student.fullName}`}
+                    value={student.advisor?.id || ''}
+                    onChange={(val) => handleAssignStudentAdvisor?.(student.id, val || null)}
+                    options={[
+                      { value: '', label: 'بدون مشاور' },
+                      ...advisors.map((adv) => ({
+                        value: adv.id,
+                        label: `${adv.fullName}${adv.institute ? ` (${adv.institute.name})` : ' (مستقل)'}`,
+                      })),
+                    ]}
+                  />
+                  {student.advisor && (
+                    <button
+                      type="button"
+                      className="btn-secondary btn-xs btn-danger"
+                      onClick={() => handleAssignStudentAdvisor?.(student.id, null)}
+                      title="لغو اتصال به مشاور"
+                    >
+                      لغو اتصال
+                    </button>
+                  )}
                 </div>
 
                 <div className="overview-admin-actions">

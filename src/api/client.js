@@ -175,6 +175,26 @@ export function rejectStudentRequest(linkId) {
   return request(`/api/advisors/me/requests/${linkId}/reject`, { method: 'POST' });
 }
 
+// مشاور: قطع اتصال یک دانش‌آموز از خودش
+export function unlinkMyStudent(studentId) {
+  return request(`/api/advisors/me/students/${studentId}`, { method: 'DELETE' });
+}
+
+// مشاور: قطع همکاری با آموزشگاه و مستقل شدن (با انتخاب دانش‌آموزانی که درخواست حفظشان داده می‌شود)
+export function leaveMyInstitute(keepStudentIds) {
+  return request('/api/advisors/me/leave-institute', { method: 'POST', body: { keepStudentIds } });
+}
+
+// دانش‌آموز: پاسخ به درخواست حفظ ارتباط مشاور پس از خروج مشاور از آموزشگاه
+export function respondKeepAdvisor(accept) {
+  return request('/api/students/me/advisor/keep-decision', { method: 'POST', body: { accept } });
+}
+
+// سوپرادمین: اختصاص دستی مشاور به دانش‌آموز یا لغو اتصال (advisorId = null)
+export function adminAssignStudentAdvisor(studentId, advisorId) {
+  return request(`/api/admin/students/${studentId}/advisor`, { method: 'PATCH', body: { advisorId } });
+}
+
 // --- بخش برنامه‌ی مطالعاتی ---
 export function fetchMyPlans() {
   return request('/api/plans/mine');

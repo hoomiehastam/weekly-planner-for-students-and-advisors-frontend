@@ -52,18 +52,18 @@ export default function StudentPicker({ students, selectedId, loading, onSelect 
       {inactive.length > 0 && (
         <div className="student-picker-inactive" data-tour="student-inactive">
           <h4 className="student-picker-inactive-title">
-            <Ico e="⏸" /> دانش‌آموزهای غیرفعال <span className="student-picker-count">({toFaDigits(inactive.length)})</span>
+            <Ico e="⏸" /> دانش‌آموزهای غیرفعال / در انتظار ظرفیت <span className="student-picker-count">({toFaDigits(inactive.length)})</span>
           </h4>
-          <p className="muted-text">حساب این دانش‌آموزان توسط مدیریت غیرفعال شده؛ تا فعال‌شدن دوباره، قابل انتخاب نیستند.</p>
+          <p className="muted-text">حساب این دانش‌آموزان غیرفعال یا به‌دلیل تکمیل ظرفیت قفل است؛ تا زمان فعال‌شدن، امکان تغییر در پنلشان وجود ندارد.</p>
           <div className="student-picker-grid">
             {inactive.map((s) => (
               <div key={s.id} className="student-picker-item is-inactive" aria-disabled="true">
                 <span className="student-picker-avatar" aria-hidden>{getInitials(s.fullName)}</span>
                 <span className="student-picker-info">
                   <strong>{s.fullName}</strong>
-                  <small>غیرفعال</small>
+                  <small>{s.capacityLocked ? 'در انتظار ارتقای ظرفیت' : 'غیرفعال'}</small>
                 </span>
-                <span className="student-picker-badge">غیرفعال</span>
+                <span className="student-picker-badge">{s.capacityLocked ? 'قفل ظرفیت' : 'غیرفعال'}</span>
               </div>
             ))}
           </div>

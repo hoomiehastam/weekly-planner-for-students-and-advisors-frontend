@@ -1,7 +1,7 @@
 import { useNavigate } from 'react-router-dom';
 import ThemeToggle from './ThemeToggle';
 import { getInitials } from './PlanBits';
-import { formatJalaliDate } from '../utils/jalali';
+import { formatJalaliDate, toFaDigits } from '../utils/jalali';
 import { useAuth } from '../context/AuthContext';
 import { brandForRole } from '../utils/brand';
 import Ico from './Ico';
@@ -112,6 +112,32 @@ export default function AppHeader({
         part={guide.part}
         onClose={guide.close}
       />
+
+      {menuItems.length > 0 && (
+        <nav className="desktop-panel-nav" aria-label={menuTitle || 'بخش‌های پنل'}>
+          <div className="desktop-panel-nav-inner">
+            {menuItems.map((item) => {
+              const isActive = item.key === activeMenu;
+              return (
+                <button
+                  key={item.key}
+                  type="button"
+                  disabled={item.disabled}
+                  title={item.hint || item.label}
+                  className={`desktop-nav-tab ${isActive ? 'is-active' : ''}`}
+                  onClick={() => !item.disabled && onMenuSelect?.(item.key, item)}
+                >
+                  <span className="desktop-nav-ico" aria-hidden="true"><Ico e={item.icon} /></span>
+                  <span>{item.label}</span>
+                  {item.badge > 0 && (
+                    <span className="desktop-nav-badge">{toFaDigits(item.badge)}</span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+        </nav>
+      )}
     </header>
   );
 }

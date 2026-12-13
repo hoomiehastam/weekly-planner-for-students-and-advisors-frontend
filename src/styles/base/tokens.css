@@ -4,6 +4,7 @@
   /* پالت رنگی دیجیتال لوکس ۲۰۲۶ — هماهنگ با پیش‌نمایش‌های فاخر */
   --paper: #f8fafc;
   --sheet: #ffffff;
+  --sheet-elevated: #ffffff;
   --ink: #0f172a;
   --ink-soft: #64748b;
   --ink-muted: #94a3b8;
@@ -42,6 +43,10 @@
   --gap-md: 16px;
   --gap-lg: 24px;
   --gap-xl: 32px;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
 }
 
 body {
@@ -502,20 +507,31 @@ h4 {
 }
 
 [data-theme='dark'] {
-  --paper: #12102b;
-  --sheet: #1c1a40;
-  --ink: #f4f1e8;
-  --ink-soft: #a7abc8;
-  --indigo: #a79fff;
-  --indigo-deep: #dad6ff;
-  --indigo-soft: #2a2560;
-  --amber: #ff7a4d;
-  --amber-soft: #42261d;
-  --pink: #ffc447;
-  --hairline: #2c2860;
-  --hairline-soft: #242050;
-  --pop: 0 4px 14px rgba(0, 0, 0, 0.4);
-  --pop-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --paper: #09090b;
+  --sheet: #111114;
+  --sheet-elevated: #18181c;
+  --ink: #f4f4f5;
+  --ink-soft: #a1a1aa;
+  --ink-muted: #71717a;
+  --indigo: #818cf8;
+  --indigo-deep: #e4e4e7;
+  --indigo-soft: rgba(129, 140, 248, 0.14);
+  --amber: #fbbf24;
+  --amber-soft: rgba(251, 191, 36, 0.13);
+  --sage: #34d399;
+  --sage-soft: rgba(52, 211, 153, 0.13);
+  --pink: #f472b6;
+  --pink-soft: rgba(244, 114, 182, 0.13);
+  --teal: #2dd4bf;
+  --teal-soft: rgba(45, 212, 191, 0.13);
+  --sky: #38bdf8;
+  --sky-soft: rgba(56, 189, 248, 0.13);
+  --brick: #f87171;
+  --brick-soft: rgba(248, 113, 113, 0.13);
+  --hairline: rgba(255, 255, 255, 0.085);
+  --hairline-soft: rgba(255, 255, 255, 0.045);
+  --pop: 0 6px 20px rgba(0, 0, 0, 0.55);
+  --pop-sm: 0 2px 10px rgba(0, 0, 0, 0.45);
 }
 
 html {
@@ -541,7 +557,7 @@ h2,
 h3,
 h4 {
   font-weight: 800;
-  letter-spacing: -0.01em;
+  letter-spacing: 0;
   line-height: 1.35;
 }
 h1 {
@@ -579,8 +595,13 @@ button {
   box-shadow: var(--pop-sm);
 }
 [data-theme='dark'] .btn-primary {
-  color: #12102b;
-  border-color: #000;
+  background: #f4f4f5;
+  color: #09090b;
+  border-color: #f4f4f5;
+}
+[data-theme='dark'] button.btn-primary:hover:not(:disabled) {
+  background: #e4e4e7;
+  border-color: #e4e4e7;
 }
 button.btn-primary:hover:not(:disabled) {
   background: var(--indigo);
@@ -680,7 +701,7 @@ textarea:focus {
 .stat-value {
   font-weight: 800;
   font-variant-numeric: tabular-nums;
-  letter-spacing: -0.02em;
+  letter-spacing: 0;
 }
 .timeline-card-accent {
   border-color: var(--amber);
@@ -784,9 +805,9 @@ textarea:focus {
 }
 .landing-title {
   font-size: clamp(2.1rem, 1.3rem + 4vw, 4rem);
-  line-height: 1.2;
+  line-height: 1.25;
   font-weight: 900;
-  letter-spacing: -0.03em;
+  letter-spacing: 0;
 }
 .landing-section-tinted {
   background: var(--indigo-soft);
@@ -970,23 +991,15 @@ th {
 /* ===================================================================
    اصلاح خوانایی — کلمات هایلایت‌شده و پس‌زمینه‌های تیره/روشن
    =================================================================== */
-/* کلمه‌ی هایلایت‌شده: گرادیان شفاف با تضمین خوانایی در هر دو تم */
+/* کلمه‌ی هایلایت‌شده: رنگ تاکیدی خوانا و یکدست در هر دو تم */
 .landing-hero .landing-title em,
 .landing-section-title em {
   font-style: normal;
-  background: linear-gradient(135deg, #ff8a3d 0%, #a855f7 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: #ff8a3d;
+  color: var(--indigo);
 }
 [data-theme='dark'] .landing-hero .landing-title em,
 [data-theme='dark'] .landing-section-title em {
-  background: linear-gradient(135deg, #fb923c 0%, #c084fc 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: #fb923c;
+  color: var(--indigo-deep);
 }
 
 /* مهر روزها: متن همیشه با پس‌زمینه‌اش کنتراست کافی دارد */
@@ -1037,19 +1050,9 @@ th {
    (توکن‌هایی که در :root تعریف شده‌اند ولی در بلوک تیره نبودند، مقدار روشن خود را به دارک مود می‌بردند)
    =================================================================== */
 [data-theme='dark'] {
-  --ink-muted: #8a8fb5;
-  --sage: #5dcaa5;
-  --sage-soft: #1c342c;
-  --teal: #5dcaa5;
-  --teal-soft: #1c342c;
-  --sky: #8baeff;
-  --sky-soft: #1f2940;
-  --amber-ink: #ffb38a;
-  --sage-ink: #5dcaa5;
-  --sky-ink: #8baeff;
-  --pink-soft: #3b2f17;
-  --brick: #f08a7e;
-  --brick-soft: #3a2321;
+  --amber-ink: #fcd34d;
+  --sage-ink: #6ee7b7;
+  --sky-ink: #7dd3fc;
   --shadow-sm: 0 1px 0 rgba(0, 0, 0, 0.4);
   --shadow-md: 0 10px 24px -12px rgba(0, 0, 0, 0.6);
   --shadow-lg: 0 24px 48px -20px rgba(0, 0, 0, 0.7);
@@ -1085,20 +1088,32 @@ th {
   place-items: center;
   padding: 0;
   line-height: 1;
-  width: 52px;
-  height: 52px;
+  width: 48px;
+  height: 48px;
   min-height: 0;
   border-radius: 50%;
-  border: 2px solid var(--indigo-deep);
-  box-shadow: var(--pop-sm);
-  background: var(--indigo);
-  color: #fff;
-  font-size: 24px;
+  border: 1px solid var(--hairline);
+  box-shadow: var(--shadow-md);
+  background: var(--sheet);
+  color: var(--ink);
+  font-size: 22px;
   inset-inline-end: auto; /* جای قبلی دکمه حفظ می‌شود */
 }
+.back-to-top:hover {
+  background: var(--indigo);
+  color: #fff;
+  border-color: var(--indigo);
+}
 [data-theme='dark'] .back-to-top {
-  color: #12102b;
-  border-color: #000;
+  background: #f4f4f5;
+  color: #09090b;
+  border-color: #f4f4f5;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+}
+[data-theme='dark'] .back-to-top:hover {
+  background: #e4e4e7;
+  color: #09090b;
+  border-color: #e4e4e7;
 }
 .back-to-top .ti {
   display: block;

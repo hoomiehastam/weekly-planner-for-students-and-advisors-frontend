@@ -241,7 +241,10 @@ h3 .tag-pill {
   border: 1px solid var(--hairline);
   border-radius: 16px;
   padding: 14px 18px;
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  transition:
+    transform 180ms var(--ease-out),
+    border-color 180ms var(--ease-out),
+    box-shadow 180ms var(--ease-out);
 }
 .overview-row:hover,
 .institute-admin-row:hover {
@@ -399,7 +402,9 @@ h3 .tag-pill {
   border: 1px solid var(--hairline);
   border-inline-start: 4px solid var(--indigo);
   font-size: 13px;
-  transition: all 0.15s ease;
+  transition:
+    background-color 150ms var(--ease-out),
+    border-color 150ms var(--ease-out);
 }
 .audit-log-row:hover {
   border-color: color-mix(in srgb, var(--indigo) 30%, var(--hairline));
@@ -461,7 +466,9 @@ h3 .tag-pill {
   border: 1px solid var(--hairline);
   background: var(--paper);
   color: var(--ink);
-  transition: all 0.2s ease;
+  transition:
+    border-color 150ms var(--ease-out),
+    box-shadow 150ms var(--ease-out);
 }
 
 .parent-join-input:focus {
@@ -581,7 +588,9 @@ h3 .tag-pill {
   border: 1px solid var(--hairline);
   border-radius: 14px;
   background: var(--paper);
-  transition: all 0.2s ease;
+  transition:
+    border-color 150ms var(--ease-out),
+    box-shadow 150ms var(--ease-out);
 }
 
 .parent-exam-row:hover {
@@ -708,7 +717,9 @@ h3 .tag-pill {
   border-radius: 14px;
   background: var(--paper);
   border: 1px solid var(--hairline);
-  transition: all 0.2s ease;
+  transition:
+    border-color 150ms var(--ease-out),
+    box-shadow 150ms var(--ease-out);
 }
 
 .institute-member-row:hover,

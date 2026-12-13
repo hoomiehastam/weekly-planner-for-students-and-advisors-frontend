@@ -11,10 +11,13 @@ button {
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
+  touch-action: manipulation;
   transition:
-    transform 0.1s ease,
-    box-shadow 0.2s ease,
-    background 0.2s ease;
+    transform 120ms var(--ease-out),
+    box-shadow 180ms var(--ease-out),
+    background-color 180ms var(--ease-out),
+    border-color 180ms var(--ease-out),
+    color 180ms var(--ease-out);
   box-shadow: 0 2px 8px rgba(27, 31, 59, 0.15);
 }
 
@@ -27,7 +30,7 @@ button:hover:not(:disabled).btn-primary {
 }
 
 button:active:not(:disabled) {
-  transform: translateY(0);
+  transform: scale(0.97);
 }
 
 button:disabled {
@@ -139,10 +142,15 @@ a.auth-btn-link {
   font-weight: 600;
   text-decoration: none;
   cursor: pointer;
+  touch-action: manipulation;
   transition:
-    transform 0.1s ease,
-    box-shadow 0.2s ease,
-    background 0.2s ease;
+    transform 120ms var(--ease-out),
+    box-shadow 180ms var(--ease-out),
+    background-color 180ms var(--ease-out);
+}
+
+a.auth-btn-link:active {
+  transform: scale(0.97);
 }
 
 a.auth-btn-link.btn-primary {

@@ -54,6 +54,8 @@ export default function DepositPage() {
   const [receipt, setReceipt] = useState('');
   const [amount, setAmount] = useState('');
   const [note, setNote] = useState('');
+  const [reqMaxStudents, setReqMaxStudents] = useState('');
+  const [reqMaxAdvisors, setReqMaxAdvisors] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const fileInputRef = useRef(null);
   const [copied, setCopied] = useState(''); // 'card' | 'shaba' — بازخورد کپی
@@ -90,6 +92,19 @@ export default function DepositPage() {
 
       if (ctxRes.status === 'fulfilled') {
         setContext(ctxRes.value);
+        const cap = ctxRes.value?.capacityInfo;
+        const pricing = ctxRes.value?.pricing;
+        if (cap && pricing) {
+          const defStudents = Math.max(1, cap.maxStudents ?? ((cap.activeStudents || 0) + (cap.lockedStudents || 0) || 5));
+          const defAdvisors = Math.max(1, cap.maxAdvisors ?? (cap.activeAdvisors || 1));
+          setReqMaxStudents(String(defStudents));
+          if (cap.scope === 'INSTITUTE') {
+            setReqMaxAdvisors(String(defAdvisors));
+            setAmount(String(defAdvisors * pricing.INSTITUTE_PER_ADVISOR + defStudents * pricing.INSTITUTE_PER_STUDENT));
+          } else {
+            setAmount(String(defStudents * pricing.INDEPENDENT_ADVISOR_PER_STUDENT));
+          }
+        }
       } else {
         console.error('Failed to load deposit context:', ctxRes.reason);
         generalErr = ctxRes.reason?.message || 'بارگذاری اطلاعات مقصد پرداخت با خطا مواجه شد';
@@ -167,12 +182,15 @@ export default function DepositPage() {
     setSubmitting(true);
     setError('');
     try {
+      const cap = context?.capacityInfo;
       await createDeposit({
         targetKind: context.payee.targetKind,
         targetId: context.payee.targetId,
         receiptImageUrl: receipt,
         amount: numericAmount,
         note: note || undefined,
+        ...(cap ? { requestedMaxStudents: Number(reqMaxStudents) || undefined } : {}),
+        ...(cap?.scope === 'INSTITUTE' ? { requestedMaxAdvisors: Number(reqMaxAdvisors) || undefined } : {}),
       });
       setReceipt('');
       setAmount('');
@@ -310,6 +328,12 @@ export default function DepositPage() {
             <SubscriptionStatusSection subscription={subscription} />
             <UserDepositSection
               payee={payee}
+              capacityInfo={context?.capacityInfo || null}
+              pricing={context?.pricing || null}
+              reqMaxStudents={reqMaxStudents}
+              setReqMaxStudents={setReqMaxStudents}
+              reqMaxAdvisors={reqMaxAdvisors}
+              setReqMaxAdvisors={setReqMaxAdvisors}
               role={role}
               isInstituteAdvisor={auth?.user?.ledInstitute == null}
               receipt={receipt}

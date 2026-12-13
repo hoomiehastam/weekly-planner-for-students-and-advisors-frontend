@@ -7,6 +7,7 @@ import { useToast } from '../context/ToastContext';
 import { fetchInstituteMe, fetchInstituteAdvisors, fetchInstituteStudents, approveMember, rejectMember, removeInstituteMember, assignStudentAdvisor, setMyInstituteReferral } from '../api/client';
 import { formatJalaliDate, toFaDigits } from '../utils/jalali';
 import Ico from '../components/Ico';
+import CustomSelect from '../components/CustomSelect';
 
 // پنل مدیریت مؤسسه — «مؤسسه‌ی من»
 // مدیر فقط داده‌های مؤسسه‌ی خودش را می‌بیند (اسکوپ سمت سرور از JWT می‌آید):
@@ -456,17 +457,17 @@ export default function InstituteDashboard() {
               </p>
               <label className="field-label">
                 مشاور
-                <select
+                <CustomSelect
                   value={advisorPicker.advisorId}
-                  onChange={(e) => setAdvisorPicker({ ...advisorPicker, advisorId: e.target.value })}
-                >
-                  <option value="">— انتخاب مشاور —</option>
-                  {activeAdvisors.map((a) => (
-                    <option key={a.id} value={a.id}>
-                      {a.fullName} ({toFaDigits(a.students.length)} دانش‌آموز)
-                    </option>
-                  ))}
-                </select>
+                  onChange={(val) => setAdvisorPicker({ ...advisorPicker, advisorId: val })}
+                  options={[
+                    { value: '', label: '— انتخاب مشاور —' },
+                    ...activeAdvisors.map((a) => ({
+                      value: a.id,
+                      label: `${a.fullName} (${toFaDigits(a.students.length)} دانش‌آموز)`,
+                    })),
+                  ]}
+                />
                 {activeAdvisors.length === 0 && (
                   <span className="field-hint">هیچ مشاور فعالی در مؤسسه نیست؛ اول یک مشاور تأیید/اضافه کنید.</span>
                 )}

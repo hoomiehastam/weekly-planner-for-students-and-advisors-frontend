@@ -1,7 +1,18 @@
-import { DndContext, closestCenter } from '@dnd-kit/core';
+import { useState } from 'react';
+import { DndContext, DragOverlay, closestCenter, defaultDropAnimationSideEffects } from '@dnd-kit/core';
 import { SortableContext, verticalListSortingStrategy } from '@dnd-kit/sortable';
 import { DAY_NAMES } from '../../utils/dayNames';
-import SortableItem from './SortableItem';
+import SortableItem, { DragOverlayCard } from './SortableItem';
+
+const dropAnimation = {
+  sideEffects: defaultDropAnimationSideEffects({
+    styles: {
+      active: {
+        opacity: '0.45',
+      },
+    },
+  }),
+};
 
 function toFaDigits(n) {
   const FA = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
@@ -40,6 +51,8 @@ export default function BuilderDay({
   onRemoveItem,
   onAddItem,
 }) {
+  const [activeId, setActiveId] = useState(null);
+  const activeItem = activeId ? day.items.find((it) => it.localId === activeId) : null;
   const filled = day.items.filter((it) => it.subject.trim());
   const totalMin = day.items.reduce((sum, it) => sum + (slotMinutes(it) || 0), 0);
   const names = filled.slice(0, 3).map((it) => it.subject.trim()).join('، ');
@@ -86,7 +99,12 @@ export default function BuilderDay({
           <DndContext
             sensors={sensors}
             collisionDetection={closestCenter}
-            onDragEnd={(e) => onDragEnd(day.dayOfWeek, e)}
+            onDragStart={(e) => setActiveId(e.active.id)}
+            onDragCancel={() => setActiveId(null)}
+            onDragEnd={(e) => {
+              setActiveId(null);
+              onDragEnd(day.dayOfWeek, e);
+            }}
           >
             <SortableContext
               items={day.items.map((it) => it.localId)}
@@ -107,6 +125,9 @@ export default function BuilderDay({
                 />
               ))}
             </SortableContext>
+            <DragOverlay dropAnimation={dropAnimation}>
+              {activeItem ? <DragOverlayCard item={activeItem} tags={tags} /> : null}
+            </DragOverlay>
           </DndContext>
           <button
             type="button"

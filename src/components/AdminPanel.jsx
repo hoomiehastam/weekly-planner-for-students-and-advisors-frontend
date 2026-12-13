@@ -28,6 +28,7 @@ import {
   setSystemCard,
   setUserMonthlyPrice,
   setInstituteMonthlyPrice,
+  adminAssignStudentAdvisor,
   fetchKonkurDate,
   setKonkurDate as saveKonkurDate,
   fetchAuditLogs,
@@ -399,6 +400,16 @@ export default function AdminPanel() {
     });
   }
 
+  async function handleAssignStudentAdvisor(studentId, advisorId) {
+    try {
+      const res = await adminAssignStudentAdvisor(studentId, advisorId || null);
+      toast.success(res.message);
+      await loadAll();
+    } catch (err) {
+      toast.error(err.message);
+    }
+  }
+
   function handleDeactivateStudent(student) {
     setConfirmState({
       message: `دانش‌آموز «${student.fullName}» غیرفعال شود؟ نمی‌تواند وارد شود و مشاورش نمی‌تواند برای او برنامه/آزمون بسازد.`,
@@ -572,6 +583,7 @@ export default function AdminPanel() {
           {(activeTab === 'all' || activeTab === 'students') && (
             <AdminStudentsSection
               students={students}
+              advisors={overview.filter((a) => a.status === 'ACTIVE')}
               userSubLabel={userSubLabel}
               setEditingUserSub={setEditingUserSub}
               setEditingPrice={setEditingPrice}
@@ -579,6 +591,7 @@ export default function AdminPanel() {
               handleDeactivateStudent={handleDeactivateStudent}
               handleReactivateStudent={handleReactivateStudent}
               handleDeleteStudent={handleDeleteStudent}
+              handleAssignStudentAdvisor={handleAssignStudentAdvisor}
             />
           )}
 

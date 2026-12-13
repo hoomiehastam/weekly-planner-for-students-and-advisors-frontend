@@ -14,6 +14,8 @@ import Ico from '../components/Ico';
 export default function LandingPage() {
   const { auth } = useAuth();
   const [showTop, setShowTop] = useState(false);
+  const [audienceTab, setAudienceTab] = useState('student');
+  const [openFaq, setOpenFaq] = useState(0);
 
   // تسک‌های تعاملی پیش‌نمایش در هیرو
   const [heroTasks, setHeroTasks] = useState([
@@ -58,10 +60,6 @@ export default function LandingPage() {
 
   return (
     <div className="landing-page">
-      {/* هاله‌های نوری شناور پس‌زمینه (Aurora Mesh Effect) */}
-      <div className="aurora-glow glow-top" aria-hidden="true" />
-      <div className="aurora-glow glow-middle" aria-hidden="true" />
-
       {/* ---------- هدر شناور و مدرن ---------- */}
       <header className="landing-header">
         <div className="landing-nav">
@@ -73,8 +71,9 @@ export default function LandingPage() {
           <nav className="landing-nav-links" aria-label="ناوبری صفحه">
             <a href="#features" onClick={(e) => scrollToSection(e, 'features')}>امکانات</a>
             <a href="#week" onClick={(e) => scrollToSection(e, 'week')}>یک هفته با کیان</a>
-            <a href="#students" onClick={(e) => scrollToSection(e, 'students')}>برای دانش‌آموز</a>
-            <a href="#advisors" onClick={(e) => scrollToSection(e, 'advisors')}>برای مشاور</a>
+            <a href="#roles" onClick={(e) => { setAudienceTab('student'); scrollToSection(e, 'roles'); }}>برای دانش‌آموز</a>
+            <a href="#roles" onClick={(e) => { setAudienceTab('advisor'); scrollToSection(e, 'roles'); }}>برای مشاور</a>
+            <a href="#faq" onClick={(e) => scrollToSection(e, 'faq')}>پرسش‌ها</a>
           </nav>
 
           <div className="landing-nav-actions">
@@ -128,9 +127,14 @@ export default function LandingPage() {
                 </Link>
                 <Link to="/register?role=ADVISOR" className="btn-secondary landing-btn-advisor">
                   <Ico e="🏫" />
-                  <span>پنل ویژه مشاوران و آموزشگاه‌ها / مدارس</span>
+                  <span>پنل مشاوران و آموزشگاه‌ها</span>
                 </Link>
               </div>
+              <p className="hero-trust-line">
+                <span><Ico e="✓" /> ثبت‌نام در ۳۰ ثانیه</span>
+                <span><Ico e="✓" /> فقط شماره موبایل و رمز</span>
+                <span><Ico e="✓" /> قابل نصب روی گوشی (PWA)</span>
+              </p>
             </div>
 
             {/* کارت پیش‌نمایش زنده و سه‌بعدی پنل دانش‌آموز */}
@@ -211,7 +215,7 @@ export default function LandingPage() {
         <section className="landing-metrics-bar">
           <div className="landing-container metrics-row">
             <div className="metric-item">
-              <span className="metric-num">&lt; {toFaDigits(5)} ثانیه</span>
+              <span className="metric-num">کمتر از {toFaDigits(5)} ثانیه</span>
               <span className="metric-label">زمان ثبت هر پارت مطالعه و تست</span>
             </div>
             <div className="metric-divider" />
@@ -427,70 +431,168 @@ export default function LandingPage() {
           </div>
         </section>
 
-        {/* ---------- بخش ویژه دانش‌آموزان ---------- */}
-        <section id="students" className="landing-section landing-section-tinted">
+        {/* ---------- بخش تعاملی نقش‌ها: دانش‌آموز یا مشاور ---------- */}
+        <section id="roles" className="landing-section landing-section-tinted">
           <div className="landing-container">
             <div className="section-head-center">
-              <span className="section-pill">برای داوطلب کنکور</span>
+              <div className="audience-switch" role="tablist" aria-label="انتخاب نقش">
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={audienceTab === 'student'}
+                  className={`audience-tab ${audienceTab === 'student' ? 'is-active' : ''}`}
+                  onClick={() => setAudienceTab('student')}
+                >
+                  <Ico e="🎒" /> برای دانش‌آموزان
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={audienceTab === 'advisor'}
+                  className={`audience-tab ${audienceTab === 'advisor' ? 'is-active' : ''}`}
+                  onClick={() => setAudienceTab('advisor')}
+                >
+                  <Ico e="🎓" /> برای مشاوران و آموزشگاه‌ها
+                </button>
+              </div>
               <h2 className="landing-section-title">
-                چرا دانش‌آموزان <em>عاشق این پنل</em> می‌شوند؟
+                {audienceTab === 'student' ? (
+                  <>چرا دانش‌آموزان <em>با این پنل جلو می‌افتند؟</em></>
+                ) : (
+                  <>مدیریت ده‌ها شاگرد؛ <em>بدون کاغذ، بدون آشفتگی</em></>
+                )}
               </h2>
             </div>
-            <div className="landing-feature-grid">
-              <div className="landing-feature-card">
-                <span className="landing-feature-icon landing-ico-indigo"><Ico e="🗓" /></span>
-                <h3>شروع هر روز بدون بلاتکلیفی</h3>
-                <p>برنامه‌ی روزانه با تفکیک دقیق ساعت و درس، اولین چیزی است که بعد از بیدار شدن می‌بینی.</p>
+
+            {audienceTab === 'student' ? (
+              <div className="landing-feature-grid">
+                <div className="landing-feature-card">
+                  <span className="landing-feature-icon landing-ico-indigo"><Ico e="🗓" /></span>
+                  <h3>شروع هر روز بدون بلاتکلیفی</h3>
+                  <p>برنامه‌ی روزانه با تفکیک دقیق ساعت و درس، اولین چیزی است که بعد از بیدار شدن می‌بینی.</p>
+                </div>
+                <div className="landing-feature-card">
+                  <span className="landing-feature-icon landing-ico-amber"><Ico e="⚡" /></span>
+                  <h3>ثبت سریع و لذت‌بخش مطالعه</h3>
+                  <p>یک تیک برای «انجام شد» و نوشتن تعداد تست. نیازی به تایپ طولانی و یادداشت‌های کاغذی نیست.</p>
+                </div>
+                <div className="landing-feature-card">
+                  <span className="landing-feature-icon landing-ico-teal"><Ico e="📊" /></span>
+                  <h3>شفافیت در عملکرد واقعی</h3>
+                  <p>ساعات مطالعه‌ات به تفکیک درس و تگ (تست، تشریحی، مرور) دسته‌بندی می‌شود تا حس گم‌گشتگی نداشته باشی.</p>
+                </div>
+                <div className="landing-feature-card">
+                  <span className="landing-feature-icon landing-ico-pink"><Ico e="📝" /></span>
+                  <h3>آزمون‌های استاندارد کنکوری</h3>
+                  <p>تایمر شبیه‌ساز واقعی با کارنامه‌ی فوری و نمایش پاسخ‌برگ تشریحی مشاور.</p>
+                </div>
               </div>
-              <div className="landing-feature-card">
-                <span className="landing-feature-icon landing-ico-amber"><Ico e="⚡" /></span>
-                <h3>ثبت سریع و لذت‌بخش مطالعه</h3>
-                <p>یک تیک برای «انجام شد» و نوشتن تعداد تست. نیازی به تایپ طولانی و یادداشت‌های کاغذی نیست.</p>
+            ) : (
+              <div className="landing-feature-grid">
+                <div className="landing-feature-card">
+                  <span className="landing-feature-icon landing-ico-indigo"><Ico e="👥" /></span>
+                  <h3>نظارت آسان بر ۵۰ شاگرد هم‌زمان</h3>
+                  <p>آمار هفتگی تمام دانش‌آموزان در یک نگاه؛ شاگردانی که کم‌کاری داشته‌اند بلافاصله مشخص می‌شوند.</p>
+                </div>
+                <div className="landing-feature-card">
+                  <span className="landing-feature-icon landing-ico-amber"><Ico e="✨" /></span>
+                  <h3>برنامه‌ساز هوشمند چندروزه</h3>
+                  <p>چیدمان برنامه‌ها با تکرار الگو، قابلیت کپی بازه‌ها و جابه‌جایی روان در کسری از دقیقه.</p>
+                </div>
+                <div className="landing-feature-card">
+                  <span className="landing-feature-icon landing-ico-teal"><Ico e="🔔" /></span>
+                  <h3>ارسال یادآور و پیام درون پنل</h3>
+                  <p>بازخوردهایت را مستقیماً در داشبورد دانش‌آموز قرار بده؛ بدون اینکه میان پیام‌های پیام‌رسان‌ها گم شود.</p>
+                </div>
+                <div className="landing-feature-card">
+                  <span className="landing-feature-icon landing-ico-pink"><Ico e="✅" /></span>
+                  <h3>برگزاری آزمون کلاسی</h3>
+                  <p>یک آزمون برای تمام شاگردانتان فعال کنید؛ تستی‌ها خودکار تصحیح شده و کارنامه آماده می‌شود.</p>
+                </div>
               </div>
-              <div className="landing-feature-card">
-                <span className="landing-feature-icon landing-ico-teal"><Ico e="📊" /></span>
-                <h3>شفافیت در عملکرد واقعی</h3>
-                <p>ساعات مطالعه‌ات به تفکیک درس و تگ (تست، تشریحی، مرور) دسته‌بندی می‌شود تا حس گم‌گشتگی نداشته باشی.</p>
-              </div>
-              <div className="landing-feature-card">
-                <span className="landing-feature-icon landing-ico-pink"><Ico e="📝" /></span>
-                <h3>آزمون‌های استاندارد کنکوری</h3>
-                <p>تایمر شبیه‌ساز واقعی با کارنامه‌ی فوری و نمایش پاسخ‌برگ تشریحی مشاور.</p>
-              </div>
+            )}
+
+            <div className="roles-cta-row">
+              <Link
+                to={audienceTab === 'student' ? '/register?role=STUDENT' : '/register?role=ADVISOR'}
+                className="cta-button"
+              >
+                <span>{audienceTab === 'student' ? 'ساخت حساب رایگان دانش‌آموز' : 'ثبت‌نام مشاور یا آموزشگاه'}</span>
+                <span className="cta-arrow" aria-hidden>←</span>
+              </Link>
             </div>
           </div>
         </section>
 
-        {/* ---------- بخش ویژه مشاوران ---------- */}
-        <section id="advisors" className="landing-section">
+        {/* ---------- ۳ قدم تا شروع + پرسش‌های متداول ---------- */}
+        <section id="faq" className="landing-section">
           <div className="landing-container">
             <div className="section-head-center">
-              <span className="section-pill">برای مشاوران، آموزشگاه‌ها و مدارس</span>
+              <span className="section-pill">مسیر ساده و سریع</span>
               <h2 className="landing-section-title">
-                مدیریت ده‌ها شاگرد؛ <em>بدون کاغذ، بدون آشفتگی</em>
+                شروع کار در <em>کمتر از ۳۰ ثانیه</em>
               </h2>
             </div>
-            <div className="landing-feature-grid">
-              <div className="landing-feature-card">
-                <span className="landing-feature-icon landing-ico-indigo"><Ico e="👥" /></span>
-                <h3>نظارت آسان بر ۵۰ شاگرد هم‌زمان</h3>
-                <p>آمار هفتگی تمام دانش‌آموزان در یک نگاه؛ شاگردانی که کم‌کاری داشته‌اند بلافاصله مشخص می‌شوند.</p>
+
+            <div className="steps-strip">
+              <div className="step-pill-card">
+                <span className="step-num">{toFaDigits(1)}</span>
+                <div>
+                  <h3>شماره و رمز</h3>
+                  <p>بدون ایمیل یا فرم‌های طولانی؛ فقط شماره تماس و یک رمز عبور.</p>
+                </div>
               </div>
-              <div className="landing-feature-card">
-                <span className="landing-feature-icon landing-ico-amber"><Ico e="✨" /></span>
-                <h3>برنامه‌ساز هوشمند چندروزه</h3>
-                <p>چیدمان برنامه‌ها با تکرار الگو، قابلیت کپی بازه‌ها و درگ‌وان‌دراپ روان در کسری از دقیقه.</p>
+              <div className="step-pill-card">
+                <span className="step-num">{toFaDigits(2)}</span>
+                <div>
+                  <h3>انتخاب رشته یا مشاور</h3>
+                  <p>داخل پنل، نام و رشته‌ات را انتخاب می‌کنی (یا با لینک مشاور مستقیم وصل می‌شوی).</p>
+                </div>
               </div>
-              <div className="landing-feature-card">
-                <span className="landing-feature-icon landing-ico-teal"><Ico e="🔔" /></span>
-                <h3>ارسال یادآور و پیام درون پنل</h3>
-                <p>بازخوردهایت را مستقیماً در داشبورد دانش‌آموز قرار بده؛ بدون اینکه میان پیام‌های پیام‌رسان‌ها گم شود.</p>
+              <div className="step-pill-card">
+                <span className="step-num">{toFaDigits(3)}</span>
+                <div>
+                  <h3>اجرا و پیشرفت</h3>
+                  <p>برنامه‌ی روزانه جلوی چشمت است؛ تیک بزن، تست ثبت کن و نمودارت را ببین.</p>
+                </div>
               </div>
-              <div className="landing-feature-card">
-                <span className="landing-feature-icon landing-ico-pink"><Ico e="✅" /></span>
-                <h3>برگزاری آزمون کلاسی</h3>
-                <p>یک آزمون برای تمام شاگردانتان فعال کنید؛ تستی‌ها خودکار تصحیح شده و کارنامه آماده می‌شود.</p>
-              </div>
+            </div>
+
+            <div className="faq-list" aria-label="پرسش‌های متداول">
+              {[
+                {
+                  q: 'آیا ثبت‌نام و شروع استفاده برای دانش‌آموز پیچیده است؟',
+                  a: 'نه؛ فقط با شماره موبایل و یک رمز عبور در ۳۰ ثانیه وارد پنل می‌شوید و بقیه‌ی مشخصات در یک کارت کوتاه داخل پنل تکمیل می‌شود.',
+                },
+                {
+                  q: 'اگر هنوز مشاور نداشته باشم هم می‌توانم استفاده کنم؟',
+                  a: 'بله! هم می‌توانید از فهرست مشاوران تاییدشده انتخاب کنید، هم از بخش مطالعه‌ی آزاد، کارنامه‌ی آزمون آزمایشی و ثبت امتحان‌های مدرسه استفاده کنید.',
+                },
+                {
+                  q: 'آیا برای گوشی اپلیکیشن جداگانه دارد؟',
+                  a: 'دانش‌آموزینو به‌صورت PWA طراحی شده؛ یعنی بدون نیاز به اپ‌استور و گوگل‌پلی، مستقیم از مرورگر گوشی روی صفحه‌ی اصلی نصب می‌شود و حتی در قطعی اینترنت هم برنامه‌تان را نشان می‌دهد.',
+                },
+                {
+                  q: 'والدین چطور می‌توانند گزارش مطالعه را ببینند؟',
+                  a: 'دانش‌آموز در پنل خودش یک کد ۸ کاراکتری می‌سازد و در اختیار والد قرار می‌دهد تا با یک کلیک روند مطالعه و پیشرفت هفتگی را ببیند.',
+                },
+              ].map((item, idx) => {
+                const isOpen = openFaq === idx;
+                return (
+                  <div key={item.q} className={`faq-item ${isOpen ? 'is-open' : ''}`}>
+                    <button
+                      type="button"
+                      className="faq-trigger"
+                      aria-expanded={isOpen}
+                      onClick={() => setOpenFaq(isOpen ? -1 : idx)}
+                    >
+                      <span>{item.q}</span>
+                      <i className={`ti ti-chevron-${isOpen ? 'up' : 'down'}`} aria-hidden="true" />
+                    </button>
+                    {isOpen && <p className="faq-answer">{item.a}</p>}
+                  </div>
+                );
+              })}
             </div>
           </div>
         </section>
@@ -499,9 +601,8 @@ export default function LandingPage() {
         <section className="landing-final-cta">
           <div className="landing-container">
             <div className="final-cta-card">
-              <div className="cta-glow-effect" aria-hidden="true" />
               <h2>همین امروز مسیر رتبه برتر شدن را آغاز کن</h2>
-              <p>ثبت‌نام دانش‌آموز کمتر از یک دقیقه زمان می‌برد و دسترسی رایگان است.</p>
+              <p>ثبت‌نام دانش‌آموز کمتر از ۳۰ ثانیه زمان می‌برد و هیچ فرم پیچیده‌ای ندارد.</p>
               <div className="landing-hero-actions landing-hero-actions-center">
                 <Link to="/register?role=STUDENT" className="cta-button cta-student-glow">
                   <span>شروع رایگان دانش‌آموز</span>

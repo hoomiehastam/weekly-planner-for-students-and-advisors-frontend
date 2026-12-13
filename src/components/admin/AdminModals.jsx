@@ -1,6 +1,7 @@
 import ConfirmModal from '../ConfirmModal';
 import FaNumberInput from '../FaNumberInput';
 import Ico from '../Ico';
+import CustomSelect from '../CustomSelect';
 import { toFaDigits } from '../../utils/jalali';
 
 const ALL_FIELDS = [
@@ -82,15 +83,16 @@ export default function AdminModals({
               </label>
               <label className="field-label">
                 وضعیت اشتراک
-                <select
+                <CustomSelect
                   value={editingSub.status}
-                  onChange={(e) => setEditingSub({ ...editingSub, status: e.target.value })}
-                >
-                  <option value="ACTIVE">فعال (ACTIVE)</option>
-                  <option value="TRIAL">آزمایشی (TRIAL)</option>
-                  <option value="GRACE">مهلت تمدید (GRACE)</option>
-                  <option value="EXPIRED">منقضی (EXPIRED)</option>
-                </select>
+                  onChange={(val) => setEditingSub({ ...editingSub, status: val })}
+                  options={[
+                    { value: 'ACTIVE', label: 'فعال (ACTIVE)' },
+                    { value: 'TRIAL', label: 'آزمایشی (TRIAL)' },
+                    { value: 'GRACE', label: 'مهلت تمدید (GRACE)' },
+                    { value: 'EXPIRED', label: 'منقضی (EXPIRED)' },
+                  ]}
+                />
               </label>
               <div className="profile-form-actions">
                 <button className="btn-primary" onClick={handleSaveSubscription}><Ico e="✓" /> ذخیره</button>
@@ -116,20 +118,19 @@ export default function AdminModals({
             <div className="profile-form">
               <label className="field-label">
                 مؤسسه
-                <select
+                <CustomSelect
                   value={assigningAdvisor.selectedInstituteId || ''}
-                  onChange={(e) => setAssigningAdvisor({
+                  onChange={(val) => setAssigningAdvisor({
                     ...assigningAdvisor,
-                    selectedInstituteId: e.target.value,
+                    selectedInstituteId: val,
                   })}
-                >
-                  <option value="">— مستقل (بدون مؤسسه) —</option>
-                  {institutes
-                    .filter((i) => i.status === 'ACTIVE')
-                    .map((i) => (
-                      <option key={i.id} value={i.id}>{i.name}</option>
-                    ))}
-                </select>
+                  options={[
+                    { value: '', label: '— مستقل (بدون مؤسسه) —' },
+                    ...institutes
+                      .filter((i) => i.status === 'ACTIVE')
+                      .map((i) => ({ value: i.id, label: i.name })),
+                  ]}
+                />
                 <span className="field-hint">
                   اگر «مستقل» را انتخاب کنی، مشاور از هر مؤسسه‌ای جدا می‌شود.
                 </span>
@@ -218,22 +219,19 @@ export default function AdminModals({
             <div className="profile-form">
               <label className="field-label">
                 نماینده‌ی مؤسسه
-                <select
+                <CustomSelect
                   value={editingLeader.leaderId || ''}
-                  onChange={(e) => setEditingLeader({ ...editingLeader, leaderId: e.target.value })}
-                >
-                  <option value="">— بدون نماینده —</option>
-                  {overview
-                    .filter((a) => a.institute?.id === editingLeader.instituteId && a.status === 'ACTIVE')
-                    .map((a) => (
-                      <option key={a.id} value={a.id}>{a.fullName}</option>
-                    ))}
-                  {students
-                    .filter((s) => s.institute?.id === editingLeader.instituteId && s.status === 'ACTIVE')
-                    .map((s) => (
-                      <option key={s.id} value={s.id}>{s.fullName} (دانش‌آموز)</option>
-                    ))}
-                </select>
+                  onChange={(val) => setEditingLeader({ ...editingLeader, leaderId: val })}
+                  options={[
+                    { value: '', label: '— بدون نماینده —' },
+                    ...overview
+                      .filter((a) => a.institute?.id === editingLeader.instituteId && a.status === 'ACTIVE')
+                      .map((a) => ({ value: a.id, label: a.fullName })),
+                    ...students
+                      .filter((s) => s.institute?.id === editingLeader.instituteId && s.status === 'ACTIVE')
+                      .map((s) => ({ value: s.id, label: `${s.fullName} (دانش‌آموز)` })),
+                  ]}
+                />
                 <span className="field-hint">
                   «بدون نماینده» یعنی عزل نماینده‌ی فعلی — تأیید اعضا به سوپرادمین برمی‌گردد.
                 </span>
@@ -324,15 +322,16 @@ export default function AdminModals({
               </label>
               <label className="field-label">
                 وضعیت اشتراک
-                <select
+                <CustomSelect
                   value={editingUserSub.status}
-                  onChange={(e) => setEditingUserSub({ ...editingUserSub, status: e.target.value })}
-                >
-                  <option value="ACTIVE">فعال (ACTIVE)</option>
-                  <option value="TRIAL">آزمایشی (TRIAL)</option>
-                  <option value="GRACE">مهلت تمدید (GRACE)</option>
-                  <option value="EXPIRED">منقضی (EXPIRED)</option>
-                </select>
+                  onChange={(val) => setEditingUserSub({ ...editingUserSub, status: val })}
+                  options={[
+                    { value: 'ACTIVE', label: 'فعال (ACTIVE)' },
+                    { value: 'TRIAL', label: 'آزمایشی (TRIAL)' },
+                    { value: 'GRACE', label: 'مهلت تمدید (GRACE)' },
+                    { value: 'EXPIRED', label: 'منقضی (EXPIRED)' },
+                  ]}
+                />
               </label>
               <div className="profile-form-actions">
                 <button className="btn-primary" onClick={handleSaveUserSubscription}><Ico e="✓" /> ذخیره</button>

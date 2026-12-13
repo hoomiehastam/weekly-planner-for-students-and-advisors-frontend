@@ -58,10 +58,21 @@ export default function RegisterPage() {
   const { login } = useAuth();
   const navigate = useNavigate();
 
+  // تبدیل ارقام فارسی/عربی به انگلیسی برای شماره‌ی موبایل
+  function normalizePhone(raw) {
+    return raw
+      .replace(/[۰-۹]/g, (d) => String(d.charCodeAt(0) - 1776))
+      .replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 1632))
+      .trim();
+  }
+
+  const hasMinLen = password.length >= 8;
+  const hasLetterAndDigit = /[A-Za-z\u0600-\u06FF]/.test(password) && /\d/.test(password);
+
   // اعتبارسنجی سمت کلاینت — همان قواعد سرور تا خطای شبکه کمتر شود
   function validate() {
-    if (!phone.trim()) return 'شماره تماس الزامی است';
-    if (password.length < 8) return 'رمز عبور باید حداقل ۸ کاراکتر باشد';
+    if (!normalizePhone(phone)) return 'شماره تماس الزامی است';
+    if (!hasMinLen) return 'رمز عبور باید حداقل ۸ کاراکتر باشد';
     if (!/[A-Za-z\u0600-\u06FF]/.test(password)) return 'رمز عبور باید شامل یک حرف باشد';
     if (!/\d/.test(password)) return 'رمز عبور باید شامل یک عدد باشد';
     return '';
@@ -81,7 +92,7 @@ export default function RegisterPage() {
     setLoading(true);
     try {
       // ثبت‌نام مینیمال: فقط شماره + رمز + نقش (والد: کد دعوت اختیاری)
-      const payload = { phone: phone.trim(), password, role };
+      const payload = { phone: normalizePhone(phone), password, role };
       if (role === 'PARENT' && inviteCode.trim()) {
         payload.parentInviteCode = inviteCode.trim().toUpperCase();
       }
@@ -204,8 +215,9 @@ export default function RegisterPage() {
               type="tel"
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
-              placeholder="مثلاً ۰۹۱۲۳۴۵۶۷۸۹"
+              placeholder="09123456789"
               dir="ltr"
+              style={{ textAlign: 'end' }}
               inputMode="tel"
               autoComplete="tel"
               required
@@ -238,6 +250,14 @@ export default function RegisterPage() {
               >
                 <Ico e={showPassword ? '🙈' : '👁'} />
               </button>
+            </div>
+            <div className="pw-rules" aria-live="polite">
+              <span className={`pw-rule ${hasMinLen ? 'is-ok' : ''}`}>
+                <Ico e={hasMinLen ? '✓' : '○'} /> حداقل ۸ کاراکتر
+              </span>
+              <span className={`pw-rule ${hasLetterAndDigit ? 'is-ok' : ''}`}>
+                <Ico e={hasLetterAndDigit ? '✓' : '○'} /> شامل حرف و عدد
+              </span>
             </div>
           </label>
 
@@ -278,7 +298,7 @@ export default function RegisterPage() {
 
           {role !== 'PARENT' && (
             <p className="field-hint span-2" style={{ textAlign: 'center' }}>
-              <Ico e="✨" /> بعد از ورود، نام و رشته/تخصصت را در یک کارت کوچک تکمیل می‌کنی — کمتر از ۲ دقیقه.
+              <Ico e="✨" /> بعد از ورود، نام و رشته/تخصصت را در یک کارت کوتاه تکمیل می‌کنی — کمتر از ۳۰ ثانیه.
             </p>
           )}
         </div>

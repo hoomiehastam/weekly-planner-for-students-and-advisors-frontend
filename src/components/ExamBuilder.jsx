@@ -10,6 +10,7 @@ import { useDraft } from '../hooks/useDraft';
 import { clearDraft, draftKey, readDraft } from '../utils/drafts';
 import { toFaDigits } from '../utils/jalali';
 import Ico from './Ico';
+import CustomSelect from './CustomSelect';
 
 // تبدیل ISO به YYYY-MM-DD
 function toDateOnly(value) {
@@ -142,14 +143,15 @@ function QuestionCard({ question, idx, onUpdate, onRemove }) {
     <div className="exam-question-card" data-tour="eb-question">
       <div className="exam-q-head">
         <span className="exam-q-num">سؤال {toFaDigits(idx + 1)}</span>
-        <select
+        <CustomSelect
           value={question.type}
-          onChange={(e) => onUpdate(idx, { type: e.target.value })}
+          onChange={(val) => onUpdate(idx, { type: val })}
           className="exam-q-type"
-        >
-          <option value="MULTIPLE_CHOICE">تستی (چهارگزینه‌ای)</option>
-          <option value="DESCRIPTIVE">تشریحی</option>
-        </select>
+          options={[
+            { value: 'MULTIPLE_CHOICE', label: 'تستی (چهارگزینه‌ای)' },
+            { value: 'DESCRIPTIVE', label: 'تشریحی' },
+          ]}
+        />
         <button
           type="button"
           className="btn-icon-only"

@@ -654,31 +654,32 @@ a.contact-value:hover {
   top: calc(100% + 5px);
   right: 0;
   left: 0;
-  z-index: 100;
+  z-index: 200;
   margin: 0;
   padding: 6px;
   list-style: none;
-  background: var(--sheet);
-  border: 2px solid var(--hairline);
+  background: var(--sheet-elevated, var(--sheet));
+  border: 1px solid var(--hairline);
   border-radius: var(--radius-md);
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42);
   max-height: 240px;
   overflow-y: auto;
   display: flex;
   flex-direction: column;
   gap: 3px;
   backdrop-filter: blur(12px);
-  animation: selectMenuFade 0.15s ease;
+  transform-origin: top center;
+  animation: selectMenuFade 160ms var(--ease-out);
 }
 
 @keyframes selectMenuFade {
   from {
     opacity: 0;
-    transform: translateY(-4px);
+    transform: translateY(-4px) scale(0.98);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateY(0) scale(1);
   }
 }
 

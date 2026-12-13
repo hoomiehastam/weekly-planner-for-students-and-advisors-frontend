@@ -96,10 +96,7 @@
 .not-found-card h1 {
   font-size: 72px;
   margin: 0;
-  background: linear-gradient(135deg, var(--indigo), var(--pink));
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: var(--indigo);
   line-height: 1;
 }
 
@@ -149,7 +146,7 @@
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-lg);
   cursor: pointer;
-  animation: toast-slide-in 0.3s ease;
+  animation: toast-slide-in 240ms var(--ease-out);
   pointer-events: auto;
   backdrop-filter: blur(8px);
   font-size: 13.5px;
@@ -157,11 +154,11 @@
 
 @keyframes toast-slide-in {
   from {
-    transform: translateY(20px);
+    transform: translateY(12px) scale(0.97);
     opacity: 0;
   }
   to {
-    transform: translateY(0);
+    transform: translateY(0) scale(1);
     opacity: 1;
   }
 }
@@ -177,8 +174,9 @@
 }
 
 .toast-info {
-  background: linear-gradient(135deg, var(--indigo), var(--indigo-deep));
-  color: #fff;
+  background: #18181c;
+  color: #f4f4f5;
+  border: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .toast-warning {
@@ -225,12 +223,12 @@
   max-width: 360px;
   width: 90%;
   text-align: center;
-  animation: confirm-pop 0.2s ease;
+  animation: confirm-pop 200ms var(--ease-out);
 }
 
 @keyframes confirm-pop {
   from {
-    transform: scale(0.95);
+    transform: scale(0.96);
     opacity: 0;
   }
   to {
@@ -634,7 +632,10 @@
   border: 1px solid transparent;
   border-radius: 10px;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition:
+    background-color 150ms var(--ease-out),
+    border-color 150ms var(--ease-out),
+    color 150ms var(--ease-out);
   font-family: inherit;
 }
 
@@ -769,7 +770,7 @@
   font-size: 20px;
   font-weight: 900;
   color: var(--ink);
-  letter-spacing: -0.02em;
+  letter-spacing: 0;
 }
 
 .offline-desc,
@@ -824,10 +825,8 @@
   font-size: clamp(4rem, 3.5rem + 5vw, 6.5rem);
   font-weight: 900;
   line-height: 1;
-  background: linear-gradient(135deg, var(--indigo), #ec4899);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: var(--indigo);
+  font-variant-numeric: tabular-nums;
   margin-bottom: 2px;
 }
 

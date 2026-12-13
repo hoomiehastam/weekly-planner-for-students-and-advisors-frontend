@@ -13,10 +13,13 @@ import {
   fetchRandomQuote,
   fetchMyStudyEntries,
   fetchMySubjectProgress,
+  respondKeepAdvisor,
 } from '../api/client';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 import { toFaDigits, formatRelativeTime } from '../utils/jalali';
+import { DAY_NAMES } from '../utils/dayNames';
+import { TimeBadge } from '../components/PlanBits';
 import { loadOfflinePlans, saveOfflinePlans } from '../utils/offlineCache';
 import AppHeader from '../components/AppHeader';
 import StudentStatsSection from '../components/student/StudentStatsSection';
@@ -79,8 +82,8 @@ export default function StudentDashboard() {
     toastRef.current = toast;
   });
 
-  // بخش‌های پنل — هر کدام یک صفحه‌ی جدا که از منوی همبرگری باز می‌شود
-  const SECTION_KEYS = ['home', 'plans', 'free', 'exams', 'school', 'mock', 'invite', 'parent'];
+  // بخش‌های پنل — هر کدام یک صفحه‌ی جدا
+  const SECTION_KEYS = ['home', 'plans', 'free', 'exams', 'school', 'mock', 'connect', 'invite', 'parent'];
   const [section, setSection] = usePanelSection(SECTION_KEYS, 'home');
 
   // تور راهنما با این رویداد بخش‌ها را باز می‌کند تا عنصرهای داخلشان را روشن کند
@@ -142,7 +145,7 @@ export default function StudentDashboard() {
         setWeeklyGoal(goalData.weeklyGoalMinutes);
         // وضعیت link را از advisorData می‌گیریم (اولویت دارد) وگرنه از goalData
         const linkStatus = advisorData.linkStatus || goalData.linkStatus || null;
-        setAdvisor(advisorData.advisor ? { ...advisorData.advisor, linkStatus } : null);
+        setAdvisor(advisorData.advisor ? { ...advisorData.advisor, linkStatus, capacityLocked: !!advisorData.capacityLocked } : null);
         setExams(examsData.exams || []);
         if (plansData.plans.length > 0) setOpenPlanId(plansData.plans[0].id);
 
@@ -243,8 +246,7 @@ export default function StudentDashboard() {
       { key: 'exams', label: 'آزمون‌های مشاور', icon: '📝', divider: true, hint: 'آزمون‌هایی که مشاورت تعیین کرده' },
       { key: 'school', label: 'امتحان‌ها و پرسش‌های مدرسه', icon: '🏫', hint: 'تاریخ امتحان‌هایت را ثبت کن' },
       { key: 'mock', label: 'کارنامه‌ی آزمون‌های آزمایشی', icon: '📈', hint: 'تراز و درصد آزمون‌های آزمایشی بیرونی' },
-      { key: 'invite', label: 'دعوت دوستان و تخفیف', icon: '🎁', divider: true, hint: 'لینک دعوت و تخفیف شهریه' },
-      { key: 'parent', label: 'اتصال والدین', icon: '👨‍👩‍👧', hint: 'کد دعوت برای دیدن پیشرفتت توسط والد' },
+      { key: 'connect', label: 'دعوت و اولیا', icon: '🎁', divider: true, hint: 'دعوت دوستان، تخفیف و کد اتصال والدین' },
     ],
     [notifications.updatedPlans, notifications.unreadReminders]
   );
@@ -413,6 +415,16 @@ export default function StudentDashboard() {
     return Math.min(100, Math.round((stats.totalMinutes / weeklyGoal) * 100));
   }, [weeklyGoal, stats.totalMinutes]);
 
+  const todayPlan = useMemo(() => {
+    if (!plans.length) return null;
+    const todayIdx = (new Date().getDay() + 1) % 7;
+    const activePlan = plans[0];
+    const day = activePlan?.days?.find((d) => d.dayOfWeek === todayIdx && d.items?.length > 0);
+    if (!day) return null;
+    const doneCount = day.items.filter((it) => it.status === 'DONE').length;
+    return { planId: activePlan.id, day, dayName: DAY_NAMES[todayIdx], doneCount };
+  }, [plans]);
+
   return (
     <div className="student-app">
       <AppHeader
@@ -462,7 +474,71 @@ export default function StudentDashboard() {
         {!loading && (
           <>
             {/* بنر وضعیت اتصال به مشاور */}
-            {advisor && advisor.linkStatus && advisor.linkStatus !== 'ACTIVE' && (
+            {advisor && advisor.linkStatus === 'KEEP_PENDING' && (
+              <div className="request-status-banner pending">
+                <span className="request-status-emoji" aria-hidden>
+                  <Ico e="🤝" />
+                </span>
+                <div className="request-status-body">
+                  <p className="request-status-title">
+                    مشاور شما «{advisor.fullName}» از آموزشگاه جدا شده است
+                  </p>
+                  <p className="request-status-desc">
+                    ایشان درخواست حفظ ارتباط با شما را داده است. آیا مایلید همچنان با این مشاور ادامه دهید؟
+                  </p>
+                  <div style={{ display: 'flex', gap: 8, marginTop: 10, flexWrap: 'wrap' }}>
+                    <button
+                      type="button"
+                      className="btn-primary btn-sm"
+                      onClick={async () => {
+                        try {
+                          const res = await respondKeepAdvisor(true);
+                          toast.success(res.message);
+                          setReloadKey((k) => k + 1);
+                        } catch (err) {
+                          toast.error(err.message);
+                        }
+                      }}
+                    >
+                      بله، ادامه می‌دهم
+                    </button>
+                    <button
+                      type="button"
+                      className="btn-secondary btn-sm"
+                      onClick={async () => {
+                        try {
+                          const res = await respondKeepAdvisor(false);
+                          toast.info(res.message);
+                          setReloadKey((k) => k + 1);
+                        } catch (err) {
+                          toast.error(err.message);
+                        }
+                      }}
+                    >
+                      خیر، قطع ارتباط
+                    </button>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {advisor && advisor.capacityLocked && (
+              <div className="request-status-banner pending" role="status">
+                <span className="request-status-emoji" aria-hidden>
+                  <Ico e="🔒" />
+                </span>
+                <div className="request-status-body">
+                  <p className="request-status-title">
+                    پنل شما در انتظار تأیید ارتقای ظرفیت است
+                  </p>
+                  <p className="request-status-desc">
+                    به‌دلیل تکمیل ظرفیت فعلی مشاور یا مؤسسه، امکان استفاده و ویرایش در پنل فعلاً قفل است؛ پس از پرداخت و تأیید ظرفیت مازاد، به‌صورت خودکار فعال می‌شود.
+                  </p>
+                </div>
+              </div>
+            )}
+
+            {advisor && advisor.linkStatus && !['ACTIVE', 'KEEP_PENDING'].includes(advisor.linkStatus) && (
               <div className={`request-status-banner ${advisor.linkStatus.toLowerCase()}`}>
                 <span className="request-status-emoji" aria-hidden>
                   <Ico e={advisor.linkStatus === 'PENDING' ? '⏳' : '🚫'} />
@@ -507,6 +583,51 @@ export default function StudentDashboard() {
                 <StudentStatsSection stats={stats} weeklyGoal={weeklyGoal} goalProgress={goalProgress} advisor={advisor} planTotals={planTotals} nextExam={nextExam} />
               </div>
 
+              {todayPlan && (
+                <section className="today-focus-card" aria-label="برنامه‌ی امروز">
+                  <div className="today-focus-head">
+                    <div className="today-focus-title">
+                      <span className="section-emoji" aria-hidden><Ico e="🗓" /></span>
+                      <div>
+                        <h4>برنامه‌ی امروز ({todayPlan.dayName})</h4>
+                        <span className="today-focus-sub">
+                          {toFaDigits(todayPlan.doneCount)} از {toFaDigits(todayPlan.day.items.length)} بازه انجام‌شده
+                        </span>
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      className="btn-secondary btn-sm"
+                      onClick={() => setSection('plans')}
+                    >
+                      برنامه‌ی کامل
+                    </button>
+                  </div>
+                  <div className="today-focus-list">
+                    {todayPlan.day.items.slice(0, 5).map((item) => {
+                      const isDone = item.status === 'DONE';
+                      return (
+                        <div key={item.id} className={`today-focus-row ${isDone ? 'is-done' : ''}`}>
+                          <label className="task-checkbox">
+                            <input
+                              type="checkbox"
+                              checked={isDone}
+                              onChange={() => toggleItem(todayPlan.planId, todayPlan.day.id, item.id, item.status)}
+                            />
+                            <span className="checkmark">✓</span>
+                          </label>
+                          <div className="today-focus-info">
+                            <strong>{item.subject}</strong>
+                            {item.chapter && <span className="today-focus-topic">{item.chapter}</span>}
+                          </div>
+                          <TimeBadge startTime={item.startTime} endTime={item.endTime} />
+                        </div>
+                      );
+                    })}
+                  </div>
+                </section>
+              )}
+
               {/* یادآورهای مشاور — داخل «مرور اجمالی» */}
               <div id="section-reminders" data-tour="home-reminders">
                 <RemindersSection
@@ -516,6 +637,15 @@ export default function StudentDashboard() {
                 />
               </div>
 
+              </div>
+            )}
+
+            {section === 'connect' && (
+              <div id="section-connect" className="page-section connect-grid">
+                <div data-tour="parent-card">
+                  <ParentInviteCard />
+                </div>
+                <FriendInviteCard />
               </div>
             )}
 

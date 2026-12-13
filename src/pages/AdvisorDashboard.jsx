@@ -18,6 +18,8 @@ import {
   updatePlan,
   fetchStudyEntriesForStudent,
   fetchSubjectProgressForStudent,
+  unlinkMyStudent,
+  leaveMyInstitute,
 } from '../api/client';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
@@ -36,6 +38,7 @@ import ExamRangePlanModal from '../components/advisor/ExamRangePlanModal';
 import GradingModal from '../components/advisor/GradingModal';
 import usePanelSection from '../hooks/usePanelSection';
 import Ico from '../components/Ico';
+import CustomSelect from '../components/CustomSelect';
 import { listDrafts } from '../utils/drafts';
 
 import AdvisorPlansSection from '../components/advisor/AdvisorPlansSection';
@@ -78,6 +81,9 @@ export default function AdvisorDashboard() {
   const [progressRows, setProgressRows] = useState([]);
   const pendingCountRef = useRef(null);
   const [showExamRange, setShowExamRange] = useState(false);
+  const [leaveModalOpen, setLeaveModalOpen] = useState(false);
+  const [keepStudentIds, setKeepStudentIds] = useState([]);
+  const [leavingInstitute, setLeavingInstitute] = useState(false);
 
   const STUDENT_SECTIONS = ['profile', 'plans', 'exams', 'school', 'mock'];
   const SECTION_KEYS = [
@@ -524,6 +530,29 @@ export default function AdvisorDashboard() {
 
             <AdvisorInviteCard />
 
+            {auth.user.instituteId && (
+              <div className="card" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 12 }}>
+                <div>
+                  <strong style={{ display: 'block', marginBottom: 4 }}>
+                    <Ico e="🏫" /> عضویت در آموزشگاه
+                  </strong>
+                  <span className="muted-text" style={{ fontSize: 13 }}>
+                    اگر قصد قطع همکاری با آموزشگاه و فعالیت به‌صورت مستقل را دارید، می‌توانید از اینجا خارج شوید.
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  className="btn-secondary btn-sm btn-danger"
+                  onClick={() => {
+                    setKeepStudentIds([]);
+                    setLeaveModalOpen(true);
+                  }}
+                >
+                  خروج از آموزشگاه و مستقل شدن
+                </button>
+              </div>
+            )}
+
             {pendingRequests.length > 0 && (
               <AdvisorPendingRequestsSection
                 pendingRequests={pendingRequests}
@@ -558,13 +587,77 @@ export default function AdvisorDashboard() {
             )}
 
             {selectedStudent && (
-              <div className="selected-student-bar">
-                <span className="selected-student-name">
-                  <Ico e="🎒" /> {selectedStudent.fullName}
-                </span>
-                <button type="button" className="btn-secondary btn-sm" onClick={() => setSection('students')}>
-                  <Ico e="🔄" /> تغییر دانش‌آموز
-                </button>
+              <div className="selected-student-wrap">
+                <div className="selected-student-bar">
+                  <span className="selected-student-name">
+                    <Ico e="🎒" />
+                    {activeStudents.length > 1 ? (
+                      <CustomSelect
+                        ariaLabel="تعویض سریع دانش‌آموز"
+                        value={selectedStudent.id}
+                        onChange={(val) => {
+                          const next = activeStudents.find((st) => String(st.id) === String(val));
+                          if (next) selectStudent(next);
+                        }}
+                        options={activeStudents.map((st) => ({ value: st.id, label: st.fullName }))}
+                      />
+                    ) : (
+                      selectedStudent.fullName
+                    )}
+                  </span>
+                  <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+                    <button type="button" className="btn-secondary btn-sm" onClick={() => setSection('students')}>
+                      <Ico e="👥" /> فهرست دانش‌آموزها
+                    </button>
+                    <button
+                      type="button"
+                      className="btn-secondary btn-sm btn-danger"
+                      onClick={() => {
+                        setConfirmState({
+                          message: `اتصال دانش‌آموز «${selectedStudent.fullName}» قطع شود؟ حساب و برنامه‌های قبلی او باقی می‌ماند، اما از لیست شما خارج می‌شود.`,
+                          confirmText: 'قطع اتصال',
+                          danger: true,
+                          onConfirm: async () => {
+                            const targetId = selectedStudent.id;
+                            setConfirmState(null);
+                            try {
+                              const res = await unlinkMyStudent(targetId);
+                              toast.success(res.message);
+                              setStudents((prev) => prev.filter((st) => st.id !== targetId));
+                              setSelectedStudent(null);
+                              setSection('students');
+                            } catch (err) {
+                              toast.error(err.message);
+                            }
+                          },
+                        });
+                      }}
+                    >
+                      قطع اتصال
+                    </button>
+                  </div>
+                </div>
+
+                <div className="student-subnav" role="tablist" aria-label="بخش‌های دانش‌آموز">
+                  {[
+                    { key: 'profile', label: 'مرور اجمالی', icon: '👤' },
+                    { key: 'plans', label: 'برنامه‌ها', icon: '🗓' },
+                    { key: 'exams', label: 'آزمون‌ها', icon: '📝' },
+                    { key: 'school', label: 'مدرسه', icon: '🏫' },
+                    { key: 'mock', label: 'کارنامه آزمایشی', icon: '📈' },
+                  ].map((tab) => (
+                    <button
+                      key={tab.key}
+                      type="button"
+                      role="tab"
+                      aria-selected={section === tab.key}
+                      className={`student-subnav-tab ${section === tab.key ? 'is-active' : ''}`}
+                      onClick={() => setSection(tab.key)}
+                    >
+                      <Ico e={tab.icon} /> {tab.label}
+                    </button>
+                  ))}
+                </div>
               </div>
             )}
 
@@ -698,6 +791,77 @@ export default function AdvisorDashboard() {
           onConfirm={confirmState.onConfirm}
           onCancel={() => setConfirmState(null)}
         />
+      )}
+
+      {/* مودال خروج از آموزشگاه و انتخاب دانش‌آموزان */}
+      {leaveModalOpen && (
+        <div className="modal-backdrop" onClick={() => !leavingInstitute && setLeaveModalOpen(false)}>
+          <div className="modal-card" onClick={(e) => e.stopPropagation()} style={{ maxWidth: 480, width: '92%' }}>
+            <h3 style={{ marginTop: 0 }}>خروج از آموزشگاه و مستقل شدن</h3>
+            <p className="muted-text" style={{ fontSize: 13.5, lineHeight: 1.7 }}>
+              با خروج از آموزشگاه، حساب شما مستقل می‌شود و برای ادامه‌ی استفاده باید اشتراک مشاور مستقل را پرداخت کنید.
+              انتخاب کنید کدام دانش‌آموزان درخواست حفظ ارتباط بگیرند (باقی دانش‌آموزان در آموزشگاه می‌مانند):
+            </p>
+            {students.length > 0 && (
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 8, maxHeight: 220, overflowY: 'auto', margin: '12px 0' }}>
+                {students.map((st) => {
+                  const checked = keepStudentIds.includes(st.id);
+                  return (
+                    <label
+                      key={st.id}
+                      style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '8px 10px', borderRadius: 10, border: '1px solid var(--hairline)', cursor: 'pointer' }}
+                    >
+                      <input
+                        type="checkbox"
+                        checked={checked}
+                        onChange={() =>
+                          setKeepStudentIds((prev) =>
+                            checked ? prev.filter((x) => x !== st.id) : [...prev, st.id]
+                          )
+                        }
+                      />
+                      <span>{st.fullName}</span>
+                    </label>
+                  );
+                })}
+              </div>
+            )}
+            <div style={{ display: 'flex', gap: 10, justifyContent: 'flex-end', marginTop: 16 }}>
+              <button
+                type="button"
+                className="btn-secondary"
+                disabled={leavingInstitute}
+                onClick={() => setLeaveModalOpen(false)}
+              >
+                انصراف
+              </button>
+              <button
+                type="button"
+                className="btn-primary"
+                disabled={leavingInstitute}
+                onClick={async () => {
+                  setLeavingInstitute(true);
+                  try {
+                    const res = await leaveMyInstitute(keepStudentIds);
+                    toast.success(res.message);
+                    setLeaveModalOpen(false);
+                    if (res.needsSubscription) {
+                      navigate('/deposit');
+                    } else {
+                      window.location.reload();
+                    }
+                  } catch (err) {
+                    toast.error(err.message);
+                  } finally {
+                    setLeavingInstitute(false);
+                  }
+                }}
+              >
+                {leavingInstitute ? 'در حال انجام…' : 'تأیید و خروج از آموزشگاه'}
+              </button>
+            </div>
+          </div>
+        </div>
       )}
     </div>
   );

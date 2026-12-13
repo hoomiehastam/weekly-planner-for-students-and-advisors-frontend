@@ -4,6 +4,7 @@ import { useToast } from '../../context/ToastContext';
 import { formatJalaliShort, toFaDigits } from '../../utils/jalali';
 import JalaliDatePicker from '../JalaliDatePicker';
 import Ico from '../Ico';
+import CustomSelect from '../CustomSelect';
 
 function toLocalYmd(date) {
   const d = date instanceof Date ? date : new Date(date);
@@ -124,11 +125,15 @@ export default function ExamRangePlanModal({ studentId, studentName, onClose, on
 
         <label className="erm-minutes">
           طول هر بلوک مطالعه
-          <select value={minutes} onChange={(e) => setMinutes(Number(e.target.value))}>
-            <option value={60}>{toFaDigits(60)} دقیقه</option>
-            <option value={90}>{toFaDigits(90)} دقیقه</option>
-            <option value={120}>{toFaDigits(120)} دقیقه</option>
-          </select>
+          <CustomSelect
+            value={minutes}
+            onChange={(val) => setMinutes(Number(val))}
+            options={[
+              { value: 60, label: `${toFaDigits(60)} دقیقه` },
+              { value: 90, label: `${toFaDigits(90)} دقیقه` },
+              { value: 120, label: `${toFaDigits(120)} دقیقه` },
+            ]}
+          />
         </label>
 
         {warnings.map((w) => (

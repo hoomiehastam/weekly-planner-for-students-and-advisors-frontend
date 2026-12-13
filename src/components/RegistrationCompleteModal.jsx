@@ -9,6 +9,7 @@ import {
 import { useAuth } from '../context/AuthContext';
 import { toFaDigits } from '../utils/jalali';
 import Ico from './Ico';
+import CustomSelect from './CustomSelect';
 
 // مودال «تکمیل ثبت‌نام» — بلافاصله بعد از ثبت‌نام مینیمال (فقط شماره+رمز) باز می‌شود
 // و کاربر همان‌جا بقیه‌ی مشخصاتش را می‌دهد؛ داشبورد پشتش آماده است ولی پنجره
@@ -245,14 +246,17 @@ export default function RegistrationCompleteModal({ role }) {
 
               <label className="field-label">
                 آموزشگاه (اختیاری)
-                <select value={instituteId} onChange={(e) => setInstituteId(e.target.value)}>
-                  <option value="">مستقل (بدون آموزشگاه)</option>
-                  {institutes.map((inst) => (
-                    <option key={inst.id} value={inst.id}>
-                      {inst.name} — {toFaDigits(inst.activeAdvisorCount)} مشاور فعال
-                    </option>
-                  ))}
-                </select>
+                <CustomSelect
+                  value={instituteId}
+                  onChange={(val) => setInstituteId(val)}
+                  options={[
+                    { value: '', label: 'مستقل (بدون آموزشگاه)' },
+                    ...institutes.map((inst) => ({
+                      value: inst.id,
+                      label: `${inst.name} — ${toFaDigits(inst.activeAdvisorCount)} مشاور فعال`,
+                    })),
+                  ]}
+                />
                 <span className="field-hint">
                   با عضویت در مؤسسه، حساب شما پس از تأیید مدیر مؤسسه فعال می‌شود.
                 </span>

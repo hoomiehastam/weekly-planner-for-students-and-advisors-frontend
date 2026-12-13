@@ -45,7 +45,7 @@
   gap: 12px;
   margin: 0;
   color: var(--ink);
-  letter-spacing: -0.02em;
+  letter-spacing: 0;
 }
 
 .section-emoji {
@@ -115,12 +115,12 @@
   font-weight: 600;
   color: var(--ink);
   line-height: 1.85;
-  letter-spacing: -0.01em;
+  letter-spacing: 0;
 }
 
 [data-theme='dark'] .daily-quote-banner {
-  background: linear-gradient(135deg, color-mix(in srgb, var(--amber) 10%, #17153a), #13112c);
-  border-color: rgba(245, 158, 11, 0.25);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--amber) 10%, var(--sheet)), var(--sheet));
+  border-color: rgba(251, 191, 36, 0.25);
 }
 
 [data-theme='dark'] .daily-quote-banner p {
@@ -227,7 +227,9 @@
   display: flex;
   flex-direction: column;
   gap: 16px;
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  transition:
+    border-color 200ms var(--ease-out),
+    box-shadow 200ms var(--ease-out);
 }
 
 .advisor-contact-card:hover {
@@ -285,7 +287,11 @@
   font-size: 13px;
   font-weight: 600;
   text-decoration: none;
-  transition: all 0.2s ease;
+  transition:
+    background-color 150ms var(--ease-out),
+    border-color 150ms var(--ease-out),
+    color 150ms var(--ease-out),
+    transform 120ms var(--ease-out);
 }
 
 .advisor-contact-row:hover {
@@ -356,7 +362,10 @@
   border-inline-start: 4px solid var(--amber);
   border-radius: 16px;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  transition:
+    transform 200ms var(--ease-out),
+    border-color 200ms var(--ease-out),
+    box-shadow 200ms var(--ease-out);
   position: relative;
 }
 
@@ -429,7 +438,11 @@
   place-items: center;
   padding: 0;
   cursor: pointer;
-  transition: all 0.18s ease;
+  transition:
+    background-color 150ms var(--ease-out),
+    border-color 150ms var(--ease-out),
+    color 150ms var(--ease-out),
+    transform 120ms var(--ease-out);
   flex-shrink: 0;
 }
 
@@ -520,7 +533,10 @@
   align-items: center;
   gap: 6px;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition:
+    background-color 150ms var(--ease-out),
+    color 150ms var(--ease-out),
+    border-color 150ms var(--ease-out);
 }
 
 .tab-btn-sm:hover:not(:disabled) {
@@ -706,7 +722,11 @@
   border-radius: 999px;
   cursor: pointer;
   white-space: nowrap;
-  transition: all 0.2s ease;
+  transition:
+    background-color 160ms var(--ease-out),
+    color 160ms var(--ease-out),
+    transform 150ms var(--ease-out),
+    box-shadow 160ms var(--ease-out);
   flex-shrink: 0;
   margin-inline-start: 8px;
 }
@@ -771,7 +791,10 @@
   font-weight: 700;
   font-size: 13.5px;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition:
+    background-color 150ms var(--ease-out),
+    color 150ms var(--ease-out),
+    border-color 150ms var(--ease-out);
 }
 
 .day-tab:hover:not(:disabled) {
@@ -839,7 +862,10 @@
   border-radius: 14px;
   cursor: pointer;
   position: relative;
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  transition:
+    background-color 150ms var(--ease-out),
+    border-color 150ms var(--ease-out),
+    transform 150ms var(--ease-out);
 }
 
 .task-row:hover {
@@ -887,7 +913,11 @@
   background: var(--sheet);
   color: transparent;
   font-size: 14px;
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  transition:
+    background-color 150ms var(--ease-out),
+    border-color 150ms var(--ease-out),
+    color 150ms var(--ease-out),
+    transform 150ms var(--ease-out);
 }
 
 .task-row:hover .checkmark {
@@ -1104,7 +1134,10 @@
   background: var(--indigo);
   color: #fff;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition:
+    background-color 150ms var(--ease-out),
+    color 150ms var(--ease-out),
+    border-color 150ms var(--ease-out);
 }
 
 .per-tag-save-btn:hover:not(:disabled) {
@@ -1343,7 +1376,10 @@
   display: flex;
   flex-direction: column;
   gap: 14px;
-  transition: all 0.2s ease;
+  transition:
+    transform 200ms var(--ease-out),
+    border-color 200ms var(--ease-out),
+    box-shadow 200ms var(--ease-out);
 }
 
 .exam-student-card:hover {
@@ -1501,7 +1537,11 @@
     font-size: 11.5px;
     font-weight: 700;
     cursor: pointer;
-    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    touch-action: manipulation;
+    transition:
+      background-color 160ms var(--ease-out),
+      color 160ms var(--ease-out),
+      transform 120ms var(--ease-out);
   }
 
   .bottom-bar-item i {
@@ -1621,4 +1661,109 @@
     flex: 1;
     justify-content: center;
   }
+
+  .connect-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .today-focus-card {
+    padding: 14px;
+  }
+}
+
+/* ---------- ۱۵. کارت برنامه‌ی امروز در صفحه‌ی مرور اجمالی و بخش دعوت/اولیا ---------- */
+.today-focus-card {
+  background: var(--sheet);
+  border: 1px solid var(--hairline);
+  border-radius: 20px;
+  padding: 18px 20px;
+  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.03);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.today-focus-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.today-focus-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.today-focus-title h4 {
+  margin: 0;
+  font-size: 15.5px;
+  color: var(--ink);
+}
+
+.today-focus-sub {
+  font-size: 12.5px;
+  color: var(--ink-soft);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.today-focus-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.today-focus-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--paper);
+  border: 1px solid var(--hairline-soft);
+  transition:
+    background-color 150ms var(--ease-out),
+    border-color 150ms var(--ease-out);
+}
+
+.today-focus-row.is-done {
+  opacity: 0.68;
+}
+
+.today-focus-row.is-done .today-focus-info strong {
+  text-decoration: line-through;
+}
+
+.today-focus-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.today-focus-info strong {
+  font-size: 14px;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.today-focus-topic {
+  font-size: 12px;
+  color: var(--ink-soft);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.connect-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  align-items: start;
 }

@@ -10,6 +10,12 @@ import { toFaDigits } from '../../utils/jalali';
 
 export default function UserDepositSection({
   payee,
+  capacityInfo = null,
+  pricing = null,
+  reqMaxStudents = '',
+  setReqMaxStudents,
+  reqMaxAdvisors = '',
+  setReqMaxAdvisors,
   role,
   isInstituteAdvisor,
   receipt,
@@ -26,8 +32,18 @@ export default function UserDepositSection({
   onSubmitReceipt,
 }) {
   const discountPercent = payee?.discountPercent || 0;
-  const baseMonthlyPrice = payee?.monthlyPrice ?? null;
-  const monthlyPrice = discountPercent > 0 && payee?.monthlyPriceAfterDiscount != null
+  const formulaMonthlyPrice = useMemo(() => {
+    if (!capacityInfo || !pricing) return null;
+    const s = Math.max(0, Number(reqMaxStudents) || 0);
+    if (capacityInfo.scope === 'INSTITUTE') {
+      const a = Math.max(0, Number(reqMaxAdvisors) || 0);
+      return a * pricing.INSTITUTE_PER_ADVISOR + s * pricing.INSTITUTE_PER_STUDENT;
+    }
+    return s * pricing.INDEPENDENT_ADVISOR_PER_STUDENT;
+  }, [capacityInfo, pricing, reqMaxStudents, reqMaxAdvisors]);
+
+  const baseMonthlyPrice = formulaMonthlyPrice ?? payee?.monthlyPrice ?? null;
+  const monthlyPrice = discountPercent > 0 && payee?.monthlyPriceAfterDiscount != null && formulaMonthlyPrice == null
     ? payee.monthlyPriceAfterDiscount
     : baseMonthlyPrice;
 
@@ -97,7 +113,58 @@ export default function UserDepositSection({
               {copied === 'card' ? <><Ico e="✓" /> شماره کارت کپی شد</> : <><Ico e="📋" /> کپی شماره کارت</>}
             </button>
           </div>
-          {/* مبلغ ماهانه — اگر سوپرادمین تعیین کرده باشد */}
+          {/* محاسبه‌گر ظرفیت و تعرفه‌ی فرمولی برای مشاور مستقل و آموزشگاه */}
+          {capacityInfo && pricing && (
+            <div className="monthly-price-box" style={{ flexDirection: 'column', alignItems: 'stretch', gap: 10 }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8 }}>
+                <strong><Ico e="🧮" /> تعیین ظرفیت و محاسبه‌ی هزینه‌ی ماهانه</strong>
+                {capacityInfo.lockedStudents > 0 && (
+                  <span className="discount-chip" style={{ background: 'var(--amber-soft)', color: 'var(--amber-ink)' }}>
+                    <Ico e="🔒" /> {toFaDigits(capacityInfo.lockedStudents)} دانش‌آموز در انتظار ارتقای ظرفیت
+                  </span>
+                )}
+              </div>
+              <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
+                {capacityInfo.scope === 'INSTITUTE' && (
+                  <label className="field-label" style={{ flex: '1 1 160px', margin: 0 }}>
+                    تعداد مشاوران ({Number(pricing.INSTITUTE_PER_ADVISOR).toLocaleString('fa-IR')} تومان/نفر)
+                    <FaNumberInput
+                      value={reqMaxAdvisors}
+                      onChange={(val) => {
+                        setReqMaxAdvisors?.(val);
+                        const a = Math.max(0, Number(val) || 0);
+                        const s = Math.max(0, Number(reqMaxStudents) || 0);
+                        setAmount(String(a * pricing.INSTITUTE_PER_ADVISOR + s * pricing.INSTITUTE_PER_STUDENT));
+                      }}
+                    />
+                  </label>
+                )}
+                <label className="field-label" style={{ flex: '1 1 160px', margin: 0 }}>
+                  تعداد دانش‌آموزان ({Number(capacityInfo.scope === 'INSTITUTE' ? pricing.INSTITUTE_PER_STUDENT : pricing.INDEPENDENT_ADVISOR_PER_STUDENT).toLocaleString('fa-IR')} تومان/نفر)
+                  <FaNumberInput
+                    value={reqMaxStudents}
+                    onChange={(val) => {
+                      setReqMaxStudents?.(val);
+                      const s = Math.max(0, Number(val) || 0);
+                      if (capacityInfo.scope === 'INSTITUTE') {
+                        const a = Math.max(0, Number(reqMaxAdvisors) || 0);
+                        setAmount(String(a * pricing.INSTITUTE_PER_ADVISOR + s * pricing.INSTITUTE_PER_STUDENT));
+                      } else {
+                        setAmount(String(s * pricing.INDEPENDENT_ADVISOR_PER_STUDENT));
+                      }
+                    }}
+                  />
+                </label>
+              </div>
+              <span className="field-hint">
+                ظرفیت فعلی: {capacityInfo.maxStudents != null ? `${toFaDigits(capacityInfo.maxStudents)} دانش‌آموز` : 'نامحدود'}
+                {capacityInfo.scope === 'INSTITUTE' && capacityInfo.maxAdvisors != null ? ` · ${toFaDigits(capacityInfo.maxAdvisors)} مشاور` : ''}
+                {' — '}با تأیید پرداخت، ظرفیت جدید اعمال و دانش‌آموزان قفل‌شده فعال می‌شوند.
+              </span>
+            </div>
+          )}
+
+          {/* مبلغ ماهانه — اگر سوپرادمین یا فرمول تعیین کرده باشد */}
           {monthlyPrice != null && (
             <div className="monthly-price-box">
               <span className="monthly-price-label"><Ico e="💰" /> مبلغ اشتراک ماهانه:</span>

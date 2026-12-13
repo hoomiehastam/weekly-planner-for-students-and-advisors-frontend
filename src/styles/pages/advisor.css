@@ -76,7 +76,11 @@
   background: var(--sheet);
   color: var(--ink-soft);
   cursor: pointer;
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  transition:
+    transform 150ms var(--ease-out),
+    background-color 150ms var(--ease-out),
+    border-color 150ms var(--ease-out),
+    color 150ms var(--ease-out);
 }
 
 .btn-icon:hover:not(:disabled) {
@@ -94,6 +98,12 @@
 }
 
 /* ---------- ۳. نوار دانش‌آموز انتخاب‌شده (Selected Student Bar) ---------- */
+.selected-student-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
 .selected-student-bar {
   display: flex;
   align-items: center;
@@ -105,7 +115,73 @@
   background: linear-gradient(135deg, color-mix(in srgb, var(--indigo) 10%, var(--sheet)) 0%, color-mix(in srgb, var(--teal) 6%, var(--sheet)) 100%);
   border: 1px solid color-mix(in srgb, var(--indigo) 22%, var(--hairline));
   box-shadow: 0 4px 16px rgba(79, 70, 229, 0.06);
-  margin-bottom: 4px;
+}
+
+.student-quick-select {
+  font-family: inherit;
+  font-size: 14.5px;
+  font-weight: 800;
+  color: var(--ink);
+  background: color-mix(in srgb, var(--sheet) 85%, transparent);
+  border: 1px solid color-mix(in srgb, var(--indigo) 24%, var(--hairline));
+  border-radius: 10px;
+  padding: 5px 10px;
+  cursor: pointer;
+  max-width: 240px;
+}
+
+.student-subnav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px;
+  background: var(--sheet);
+  border: 1px solid var(--hairline);
+  border-radius: 14px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.student-subnav::-webkit-scrollbar {
+  display: none;
+}
+
+.student-subnav-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 10px;
+  border: none;
+  background: transparent;
+  color: var(--ink-soft);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: none;
+  touch-action: manipulation;
+  transition:
+    background-color 150ms var(--ease-out),
+    color 150ms var(--ease-out),
+    transform 120ms var(--ease-out);
+}
+
+.student-subnav-tab:hover {
+  background: var(--paper);
+  color: var(--ink);
+  transform: none;
+  box-shadow: none;
+}
+
+.student-subnav-tab:active {
+  transform: scale(0.97);
+}
+
+.student-subnav-tab.is-active {
+  background: var(--indigo);
+  color: #fff;
 }
 
 .selected-student-name {
@@ -178,7 +254,11 @@
   font: inherit;
   cursor: pointer;
   min-height: 64px;
-  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  transition:
+    transform 180ms var(--ease-out),
+    background-color 180ms var(--ease-out),
+    border-color 180ms var(--ease-out),
+    box-shadow 180ms var(--ease-out);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
   position: relative;
 }
@@ -301,7 +381,10 @@
   border-inline-start: 4px solid var(--amber);
   border-radius: 18px;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
-  transition: all 0.2s ease;
+  transition:
+    transform 180ms var(--ease-out),
+    border-color 180ms var(--ease-out),
+    box-shadow 180ms var(--ease-out);
 }
 
 .student-request-card:hover {
@@ -593,7 +676,10 @@ label.switch-row {
   border-radius: 14px;
   background: var(--paper);
   border: 1px solid var(--hairline);
-  transition: all 0.2s ease;
+  transition:
+    background-color 150ms var(--ease-out),
+    border-color 150ms var(--ease-out),
+    box-shadow 150ms var(--ease-out);
 }
 
 .note-item:hover {
@@ -923,7 +1009,9 @@ a.contact-item-value:hover {
   border: 1px solid var(--hairline);
   border-radius: 14px;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
-  transition: all 0.15s ease;
+  transition:
+    border-color 150ms var(--ease-out),
+    box-shadow 150ms var(--ease-out);
 }
 
 .advisor-task .task-content {
@@ -1054,7 +1142,6 @@ a.contact-item-value:hover {
 
 .advisor-pertag-note {
   color: var(--ink-muted);
-  font-style: italic;
 }
 
 /* بنر پیش‌نویس برنامه */
@@ -1108,7 +1195,10 @@ a.contact-item-value:hover {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  transition: all 0.15s ease;
+  transition:
+    background-color 150ms var(--ease-out),
+    border-color 150ms var(--ease-out),
+    color 150ms var(--ease-out);
 }
 
 .tab-btn-sm:hover {
@@ -1270,7 +1360,10 @@ a.contact-item-value:hover {
   align-items: center;
   gap: 6px;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition:
+    background-color 150ms var(--ease-out),
+    border-color 150ms var(--ease-out),
+    color 150ms var(--ease-out);
 }
 
 .tab-btn:hover:not(:disabled) {

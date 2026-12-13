@@ -240,6 +240,10 @@
   font-family: inherit;
   box-shadow: none;
   flex-shrink: 0;
+  touch-action: none;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease;
 }
 
 .drag-handle:hover {
@@ -365,6 +369,43 @@
   align-items: center;
   gap: 8px;
   padding: 8px 10px;
+}
+
+.builder-item.is-dragging {
+  border-style: dashed;
+  border-color: var(--indigo);
+  background: color-mix(in srgb, var(--indigo-soft) 50%, var(--paper));
+  box-shadow: none;
+}
+
+.builder-item.is-dragging > * {
+  opacity: 0.35;
+}
+
+.builder-item.is-drag-overlay {
+  background: var(--sheet);
+  border: 1.5px solid var(--indigo);
+  box-shadow:
+    0 18px 40px -10px rgba(0, 0, 0, 0.35),
+    0 0 0 3px color-mix(in srgb, var(--indigo) 16%, transparent);
+  transform: scale(1.015);
+  cursor: grabbing;
+  pointer-events: none;
+}
+
+.builder-item.is-drag-overlay .drag-handle {
+  color: var(--indigo);
+  cursor: grabbing;
+}
+
+.builder-item.is-drag-overlay .item-summary {
+  cursor: grabbing;
+}
+
+.builder-item.is-drag-overlay .task-desc {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .item-summary {
   flex: 1;

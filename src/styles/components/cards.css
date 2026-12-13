@@ -29,7 +29,10 @@
   background: var(--sheet);
   border: 1px solid var(--hairline);
   box-shadow: 0 4px 18px rgba(0, 0, 0, 0.04);
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  transition:
+    transform 200ms var(--ease-out),
+    border-color 200ms var(--ease-out),
+    box-shadow 200ms var(--ease-out);
   position: relative;
   overflow: hidden;
 }
@@ -70,6 +73,7 @@
   font-weight: 800;
   color: var(--ink);
   line-height: 1.25;
+  font-variant-numeric: tabular-nums;
 }
 
 .stat-icon {
@@ -476,13 +480,13 @@
   width: 46px;
   height: 46px;
   border-radius: 50%;
-  border: none;
-  background: linear-gradient(135deg, var(--indigo), var(--indigo-deep));
-  color: #fff;
+  border: 1px solid var(--hairline);
+  background: var(--sheet-elevated, var(--sheet));
+  color: var(--ink);
   font-size: 20px;
   font-weight: 700;
   cursor: pointer;
-  box-shadow: 0 8px 22px rgba(74, 63, 190, 0.35);
+  box-shadow: var(--shadow-md);
   opacity: 0;
   transform: translateY(14px);
   pointer-events: none;
